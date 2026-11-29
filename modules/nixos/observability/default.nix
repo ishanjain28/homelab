@@ -22,54 +22,38 @@ let
     ${pkgs.coreutils}/bin/timeout 6 ${pkgs.intel-gpu-tools}/bin/intel_gpu_top -c -s 2000 | ${pkgs.gnused}/bin/sed -n 3p
   '';
 
-  intelGpuTelegrafConfig = (pkgs.formats.toml { }).generate "telegraf-intel-gpu.toml" {
-    agent = {
-      interval = "30s";
-      flush_interval = "30s";
-    };
-    inputs.exec = [
-      {
-        commands = [ [ "${intelGpuSample}" ] ];
-        timeout = "10s";
-        name_override = "intel_gpu";
-        data_format = "csv";
-        csv_header_row_count = 0;
-        csv_column_names = [
-          "frequency_requested_mhz"
-          "frequency_actual_mhz"
-          "interrupts_per_s"
-          "rc6_pct"
-          "power_gpu_w"
-          "power_package_w"
-          "render_busy_pct"
-          "render_sema_pct"
-          "render_wait_pct"
-          "blitter_busy_pct"
-          "blitter_sema_pct"
-          "blitter_wait_pct"
-          "video_busy_pct"
-          "video_sema_pct"
-          "video_wait_pct"
-          "video_enhance_busy_pct"
-          "video_enhance_sema_pct"
-          "video_enhance_wait_pct"
-        ];
-        fieldinclude = [
-          "frequency_actual_mhz"
-          "power_gpu_w"
-          "render_busy_pct"
-          "video_busy_pct"
-          "video_enhance_busy_pct"
-        ];
-      }
+  intelGpuInput = {
+    commands = [ [ "${intelGpuSample}" ] ];
+    timeout = "10s";
+    name_override = "intel_gpu";
+    data_format = "csv";
+    csv_header_row_count = 0;
+    csv_column_names = [
+      "frequency_requested_mhz"
+      "frequency_actual_mhz"
+      "interrupts_per_s"
+      "rc6_pct"
+      "power_gpu_w"
+      "power_package_w"
+      "render_busy_pct"
+      "render_sema_pct"
+      "render_wait_pct"
+      "blitter_busy_pct"
+      "blitter_sema_pct"
+      "blitter_wait_pct"
+      "video_busy_pct"
+      "video_sema_pct"
+      "video_wait_pct"
+      "video_enhance_busy_pct"
+      "video_enhance_sema_pct"
+      "video_enhance_wait_pct"
     ];
-    outputs.influxdb_v2 = [
-      {
-        urls = [ metrics.victoriaMetricsUrl ];
-        bucket = "telegraf";
-        organization = "homelab";
-        token = "";
-      }
+    fieldinclude = [
+      "frequency_actual_mhz"
+      "power_gpu_w"
+      "render_busy_pct"
+      "video_busy_pct"
+      "video_enhance_busy_pct"
     ];
   };
   vethServiceMap = listToAttrs (
@@ -330,7 +314,6 @@ in
                   "/sys/fs/cgroup/system.slice/bird.service"
                   "/sys/fs/cgroup/system.slice/tailscaled.service"
                   "/sys/fs/cgroup/system.slice/telegraf.service"
-                  "/sys/fs/cgroup/system.slice/telegraf-intel-gpu.service"
                 ];
                 files = [
                   "cpu.stat"
@@ -417,22 +400,7 @@ in
       '';
     })
 
-    (mkIf (metrics.enable && metrics.intelGpu.enable) {
-      systemd.services.telegraf-intel-gpu = {
-        description = "Telegraf Intel GPU collector";
-        wantedBy = [ "multi-user.target" ];
-        after = [ "network-online.target" ];
-        wants = [ "network-online.target" ];
-        serviceConfig = {
-          ExecStart = "${getExe pkgs.telegraf} --config ${intelGpuTelegrafConfig}";
-          DynamicUser = true;
-          AmbientCapabilities = [ "CAP_PERFMON" ];
-          CapabilityBoundingSet = [ "CAP_PERFMON" ];
-          Restart = "on-failure";
-          RestartSec = "10s";
-        };
-      };
-    })
+    (mkIf (metrics.enable && metrics.intelGpu.enable) { services.telegraf.extraConfig.inputs.exec = [ intelGpuInput ]; })
 
     {
       # Gatus runs in its dedicated nspawn container, never directly on the host.
