@@ -1,5 +1,4 @@
 { lib, namespace, ... }:
-with lib;
 with lib.${namespace};
 let
   workloads = import ./workloads.nix { inherit lib namespace; };
@@ -12,7 +11,14 @@ in
 
   homelab = {
     profiles.server = enabled;
-    logging.enable = mkForce false;
+    logging = {
+      hostVlan = 50;
+      batchWait = "5m";
+    };
+    metrics = enabled // {
+      sensors = disabled;
+      batchWait = "5m";
+    };
     services = workloads;
 
     hardware.networking = enabled // {

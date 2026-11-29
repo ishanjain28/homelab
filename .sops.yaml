@@ -559,22 +559,36 @@ creation_rules:
     - age1yubikey1q0kyddtpx2j980tggcjn8dnxjvn046zvaygfzfryc5cy560wwmnxwhzd7sj
     - age1yubikey1q0znr9l27dq3wfu3ep2hhzujtjyfy2v86l2jew3murewkt6c4ajactg724a
     - age1yubikey1q2qs6sm4gghdr6qcfmgf4c0cct25p9mn5p9d3vejl4w0sgul0luzgkskpz7
-    - age1xrr2y03ph2el9fwnvgngqujhf4kpcra3znlrcn90wte9nkea23wssqhzq7
-  path_regex: ^secrets/wg-home-vpn\.conf$
-- key_groups:
-  - age:
-    - age1yubikey1q0kyddtpx2j980tggcjn8dnxjvn046zvaygfzfryc5cy560wwmnxwhzd7sj
-    - age1yubikey1q0znr9l27dq3wfu3ep2hhzujtjyfy2v86l2jew3murewkt6c4ajactg724a
-    - age1yubikey1q2qs6sm4gghdr6qcfmgf4c0cct25p9mn5p9d3vejl4w0sgul0luzgkskpz7
-    - age1xrr2y03ph2el9fwnvgngqujhf4kpcra3znlrcn90wte9nkea23wssqhzq7
-  path_regex: ^secrets/wg-ipv6\.conf$
-- key_groups:
-  - age:
-    - age1yubikey1q0kyddtpx2j980tggcjn8dnxjvn046zvaygfzfryc5cy560wwmnxwhzd7sj
-    - age1yubikey1q0znr9l27dq3wfu3ep2hhzujtjyfy2v86l2jew3murewkt6c4ajactg724a
-    - age1yubikey1q2qs6sm4gghdr6qcfmgf4c0cct25p9mn5p9d3vejl4w0sgul0luzgkskpz7
     - age1yzg8yagn35ltasll84ghskth9jz9ve2lar43hvk438z9velxl5jsunzt08
   path_regex: ^secrets/windmill\.env$
+- key_groups:
+  - age:
+    - age1yubikey1q0kyddtpx2j980tggcjn8dnxjvn046zvaygfzfryc5cy560wwmnxwhzd7sj
+    - age1yubikey1q0znr9l27dq3wfu3ep2hhzujtjyfy2v86l2jew3murewkt6c4ajactg724a
+    - age1yubikey1q2qs6sm4gghdr6qcfmgf4c0cct25p9mn5p9d3vejl4w0sgul0luzgkskpz7
+    - age17zxvenht6hadpgfl4smuf4kh4mpspp5w79e8qd4qyprnpwxp53cs3jhyj4
+  path_regex: ^secrets/wireguard/ams-del\.conf$
+- key_groups:
+  - age:
+    - age1yubikey1q0kyddtpx2j980tggcjn8dnxjvn046zvaygfzfryc5cy560wwmnxwhzd7sj
+    - age1yubikey1q0znr9l27dq3wfu3ep2hhzujtjyfy2v86l2jew3murewkt6c4ajactg724a
+    - age1yubikey1q2qs6sm4gghdr6qcfmgf4c0cct25p9mn5p9d3vejl4w0sgul0luzgkskpz7
+    - age1xrr2y03ph2el9fwnvgngqujhf4kpcra3znlrcn90wte9nkea23wssqhzq7
+  path_regex: ^secrets/wireguard/del-ams\.conf$
+- key_groups:
+  - age:
+    - age1yubikey1q0kyddtpx2j980tggcjn8dnxjvn046zvaygfzfryc5cy560wwmnxwhzd7sj
+    - age1yubikey1q0znr9l27dq3wfu3ep2hhzujtjyfy2v86l2jew3murewkt6c4ajactg724a
+    - age1yubikey1q2qs6sm4gghdr6qcfmgf4c0cct25p9mn5p9d3vejl4w0sgul0luzgkskpz7
+    - age1xrr2y03ph2el9fwnvgngqujhf4kpcra3znlrcn90wte9nkea23wssqhzq7
+  path_regex: ^secrets/wireguard/del-home-vpn\.conf$
+- key_groups:
+  - age:
+    - age1yubikey1q0kyddtpx2j980tggcjn8dnxjvn046zvaygfzfryc5cy560wwmnxwhzd7sj
+    - age1yubikey1q0znr9l27dq3wfu3ep2hhzujtjyfy2v86l2jew3murewkt6c4ajactg724a
+    - age1yubikey1q2qs6sm4gghdr6qcfmgf4c0cct25p9mn5p9d3vejl4w0sgul0luzgkskpz7
+    - age1xrr2y03ph2el9fwnvgngqujhf4kpcra3znlrcn90wte9nkea23wssqhzq7
+  path_regex: ^secrets/wireguard/del-ipv6\.conf$
 - key_groups:
   - age:
     - age1yubikey1q0kyddtpx2j980tggcjn8dnxjvn046zvaygfzfryc5cy560wwmnxwhzd7sj

@@ -228,6 +228,9 @@ in
           "VictoriaMetrics URL";
       intelGpu.enable = mkBoolOpt false "Whether to collect Intel GPU video engine, frequency and power metrics on this host.";
       sensors.enable = mkBoolOpt true "Whether to collect lm_sensors hardware sensor readings on this host.";
+      batchWait =
+        mkOpt types.nonEmptyStr "30s"
+          "How long telegraf batches metrics before pushing them to VictoriaMetrics, such as 5m.";
     };
   };
 
@@ -270,7 +273,7 @@ in
         extraConfig = {
           agent = {
             interval = "30s";
-            flush_interval = "30s";
+            flush_interval = metrics.batchWait;
           };
 
           inputs = {
@@ -323,6 +326,11 @@ in
                 paths = [
                   "/sys/fs/cgroup/machine.slice/container@*.service"
                   "/sys/fs/cgroup/system.slice/vm-*.service"
+                  "/sys/fs/cgroup/system.slice/alloy.service"
+                  "/sys/fs/cgroup/system.slice/bird.service"
+                  "/sys/fs/cgroup/system.slice/tailscaled.service"
+                  "/sys/fs/cgroup/system.slice/telegraf.service"
+                  "/sys/fs/cgroup/system.slice/telegraf-intel-gpu.service"
                 ];
                 files = [
                   "cpu.stat"

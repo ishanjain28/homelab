@@ -25,7 +25,7 @@ in
 
     profiles.server = enabled;
     services = workloads;
-    logging = enabled // {
+    logging = {
       hostVlan = 50;
       hostJournal = false;
       services = [ "caddy" ];
@@ -33,6 +33,7 @@ in
     };
     metrics = enabled // {
       sensors = disabled;
+      batchWait = "5m";
     };
 
     shares.dl = {
@@ -186,6 +187,21 @@ in
       chain postrouting {
         type nat hook postrouting priority srcnat;
         oifname "wg-home-vpn" ip saddr != 10.1.1.0/24 masquerade
+      }
+    '';
+  };
+
+  networking.nftables.tables.wg-rimo = {
+    family = "inet";
+    content = ''
+      chain forward {
+        type filter hook forward priority filter - 1;
+        iifname "wg-rimo" ip6 daddr . tcp dport { ${mkIpv6Address "victoriametrics" 50} . 8428, ${mkIpv6Address "victorialogs" 50} . 9428 } accept
+        iifname "wg-rimo" drop
+      }
+      chain postrouting {
+        type nat hook postrouting priority srcnat;
+        iifname "wg-rimo" oifname "wg-ipv6" masquerade
       }
     '';
   };

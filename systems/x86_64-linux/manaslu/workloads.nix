@@ -134,12 +134,16 @@
   wireguard = enabled // {
     interfaces = {
       wg-home-vpn = enabled // {
-        configFile = "secrets/wg-home-vpn.conf";
+        configFile = "secrets/wireguard/del-home-vpn.conf";
         listenPort = 51820;
       };
       wg-ipv6 = enabled // {
-        configFile = "secrets/wg-ipv6.conf";
+        configFile = "secrets/wireguard/del-ipv6.conf";
         listenPort = 51377;
+      };
+      wg-rimo = enabled // {
+        configFile = "secrets/wireguard/del-ams.conf";
+        listenPort = 51378;
       };
     };
   };
