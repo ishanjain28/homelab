@@ -448,7 +448,7 @@
             "type": "victoriametrics-metrics-datasource",
             "uid": "efyik59h6cbnkc"
           },
-          "expr": "sum(label_replace(cgroup_memory_stat_anon{host=~\"$host\"} + cgroup_memory_stat_shmem{host=~\"$host\"} + cgroup_memory_stat_hugetlb{host=~\"$host\"}, \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))",
+          "expr": "(sum(label_replace(cgroup_memory_stat_anon{host=~\"$host\"} + cgroup_memory_stat_shmem{host=~\"$host\"} + cgroup_memory_stat_hugetlb{host=~\"$host\"}, \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))) / 1073741824",
           "refId": "A",
           "legendFormat": "",
           "instant": true,
@@ -458,7 +458,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "decbytes",
+          "unit": "gbytes",
           "color": {
             "mode": "thresholds"
           },
@@ -509,7 +509,7 @@
             "type": "victoriametrics-metrics-datasource",
             "uid": "efyik59h6cbnkc"
           },
-          "expr": "sum(label_replace((cgroup_memory_max{host=~\"$host\"} < 1e18), \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))",
+          "expr": "(sum(label_replace((cgroup_memory_max{host=~\"$host\"} < 1e18), \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))) / 1073741824",
           "refId": "A",
           "legendFormat": "",
           "instant": true,
@@ -519,7 +519,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "decbytes",
+          "unit": "gbytes",
           "color": {
             "mode": "thresholds"
           },
@@ -679,7 +679,7 @@
             "type": "victoriametrics-metrics-datasource",
             "uid": "efyik59h6cbnkc"
           },
-          "expr": "max by (host) (mem_total{host=~\"$host\"})",
+          "expr": "(max by (host) (mem_total{host=~\"$host\"})) / 1073741824",
           "refId": "E",
           "legendFormat": "",
           "instant": true,
@@ -891,7 +891,7 @@
             "properties": [
               {
                 "id": "unit",
-                "value": "decbytes"
+                "value": "gbytes"
               }
             ]
           },
@@ -1077,7 +1077,7 @@
             "type": "victoriametrics-metrics-datasource",
             "uid": "efyik59h6cbnkc"
           },
-          "expr": "max by (host, service) (label_replace(cgroup_memory_stat_anon{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"} + cgroup_memory_stat_shmem{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"} + cgroup_memory_stat_hugetlb{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"}, \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))",
+          "expr": "(max by (host, service) (label_replace(cgroup_memory_stat_anon{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"} + cgroup_memory_stat_shmem{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"} + cgroup_memory_stat_hugetlb{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"}, \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))) / 1073741824",
           "refId": "C",
           "legendFormat": "",
           "instant": true,
@@ -1089,7 +1089,7 @@
             "type": "victoriametrics-metrics-datasource",
             "uid": "efyik59h6cbnkc"
           },
-          "expr": "max by (host, service) (label_replace((cgroup_memory_max{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"} < 1e18), \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))",
+          "expr": "(max by (host, service) (label_replace((cgroup_memory_max{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"} < 1e18), \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))) / 1073741824",
           "refId": "D",
           "legendFormat": "",
           "instant": true,
@@ -1113,7 +1113,7 @@
             "type": "victoriametrics-metrics-datasource",
             "uid": "efyik59h6cbnkc"
           },
-          "expr": "max by (host, service) (label_replace(cgroup_memory_swap_current{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"}, \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))",
+          "expr": "(max by (host, service) (label_replace(cgroup_memory_swap_current{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"}, \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))) / 1073741824",
           "refId": "F",
           "legendFormat": "",
           "instant": true,
@@ -1219,7 +1219,7 @@
             "properties": [
               {
                 "id": "unit",
-                "value": "decbytes"
+                "value": "gbytes"
               }
             ]
           },
@@ -1231,7 +1231,7 @@
             "properties": [
               {
                 "id": "unit",
-                "value": "decbytes"
+                "value": "gbytes"
               }
             ]
           },
@@ -1295,7 +1295,7 @@
             "properties": [
               {
                 "id": "unit",
-                "value": "decbytes"
+                "value": "gbytes"
               }
             ]
           }
@@ -1490,7 +1490,7 @@
             "type": "victoriametrics-metrics-datasource",
             "uid": "efyik59h6cbnkc"
           },
-          "expr": "mem_used{host=~\"$host\"}",
+          "expr": "(mem_used{host=~\"$host\"}) / 1073741824",
           "refId": "A",
           "legendFormat": "{{host}}"
         },
@@ -1499,7 +1499,7 @@
             "type": "victoriametrics-metrics-datasource",
             "uid": "efyik59h6cbnkc"
           },
-          "expr": "mem_total{host=~\"$host\"}",
+          "expr": "(mem_total{host=~\"$host\"}) / 1073741824",
           "refId": "B",
           "legendFormat": "{{host}}"
         },
@@ -1508,7 +1508,7 @@
             "type": "victoriametrics-metrics-datasource",
             "uid": "efyik59h6cbnkc"
           },
-          "expr": "zfs_arcstats_size{host=~\"$host\"}",
+          "expr": "(zfs_arcstats_size{host=~\"$host\"}) / 1073741824",
           "refId": "C",
           "legendFormat": "{{host}} ZFS ARC"
         }
@@ -1518,7 +1518,7 @@
           "color": {
             "mode": "palette-classic-by-name"
           },
-          "unit": "decbytes",
+          "unit": "gbytes",
           "custom": {
             "drawStyle": "line",
             "lineInterpolation": "linear",
@@ -3045,7 +3045,7 @@
               },
               "refId": "A",
               "legendFormat": "{{host}}/{{service}} used",
-              "expr": "max by (host, service) (label_replace(cgroup_memory_stat_anon{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"} + cgroup_memory_stat_shmem{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"} + cgroup_memory_stat_hugetlb{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"}, \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))"
+              "expr": "(max by (host, service) (label_replace(cgroup_memory_stat_anon{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"} + cgroup_memory_stat_shmem{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"} + cgroup_memory_stat_hugetlb{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"}, \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))) / 1073741824"
             },
             {
               "datasource": {
@@ -3054,7 +3054,7 @@
               },
               "refId": "B",
               "legendFormat": "{{host}}/{{service}} incl. cache",
-              "expr": "max by (host, service) (label_replace(cgroup_memory_current{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"}, \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))"
+              "expr": "(max by (host, service) (label_replace(cgroup_memory_current{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"}, \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))) / 1073741824"
             },
             {
               "datasource": {
@@ -3063,7 +3063,7 @@
               },
               "refId": "C",
               "legendFormat": "{{host}}/{{service}} limit",
-              "expr": "max by (host, service) (label_replace((cgroup_memory_max{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"} < 1e18), \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))"
+              "expr": "(max by (host, service) (label_replace((cgroup_memory_max{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"} < 1e18), \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))) / 1073741824"
             }
           ],
           "fieldConfig": {
@@ -3071,7 +3071,7 @@
               "color": {
                 "mode": "palette-classic-by-name"
               },
-              "unit": "decbytes",
+              "unit": "gbytes",
               "custom": {
                 "drawStyle": "line",
                 "lineInterpolation": "linear",
@@ -3204,7 +3204,7 @@
                 "type": "victoriametrics-metrics-datasource",
                 "uid": "efyik59h6cbnkc"
               },
-              "expr": "max by (host, service) (label_replace(cgroup_memory_swap_current{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"}, \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))",
+              "expr": "(max by (host, service) (label_replace(cgroup_memory_swap_current{host=~\"$host\", path=~\".*/(?:container@)?(${service:regex})[.]service\"}, \"service\", \"$1\", \"path\", \".*/(?:container@)?([^/@]+)[.]service\"))) / 1073741824",
               "refId": "A",
               "legendFormat": "{{host}}/{{service}}"
             }
@@ -3214,7 +3214,7 @@
               "color": {
                 "mode": "palette-classic-by-name"
               },
-              "unit": "decbytes",
+              "unit": "gbytes",
               "custom": {
                 "drawStyle": "line",
                 "lineInterpolation": "linear",

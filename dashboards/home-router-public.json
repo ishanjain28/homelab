@@ -1278,7 +1278,7 @@
             "type": "victoriametrics-metrics-datasource",
             "uid": "efyik59h6cbnkc"
           },
-          "expr": "storage_hrStorageUsed{agent_host=\"10.0.50.1\", hrStorageDescr=\"main memory\"} * storage_hrStorageAllocationUnits{agent_host=\"10.0.50.1\", hrStorageDescr=\"main memory\"}",
+          "expr": "(storage_hrStorageUsed{agent_host=\"10.0.50.1\", hrStorageDescr=\"main memory\"} * storage_hrStorageAllocationUnits{agent_host=\"10.0.50.1\", hrStorageDescr=\"main memory\"}) / 1073741824",
           "refId": "A",
           "legendFormat": "Used"
         },
@@ -1287,7 +1287,7 @@
             "type": "victoriametrics-metrics-datasource",
             "uid": "efyik59h6cbnkc"
           },
-          "expr": "storage_hrStorageSize{agent_host=\"10.0.50.1\", hrStorageDescr=\"main memory\"} * storage_hrStorageAllocationUnits{agent_host=\"10.0.50.1\", hrStorageDescr=\"main memory\"}",
+          "expr": "(storage_hrStorageSize{agent_host=\"10.0.50.1\", hrStorageDescr=\"main memory\"} * storage_hrStorageAllocationUnits{agent_host=\"10.0.50.1\", hrStorageDescr=\"main memory\"}) / 1073741824",
           "refId": "B",
           "legendFormat": "Total"
         }
@@ -1297,7 +1297,7 @@
           "color": {
             "mode": "palette-classic-by-name"
           },
-          "unit": "decbytes",
+          "unit": "gbytes",
           "custom": {
             "drawStyle": "line",
             "lineInterpolation": "linear",
