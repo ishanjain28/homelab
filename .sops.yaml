@@ -70,6 +70,7 @@ creation_rules:
     - age1kyujec5hpyzrr4ld5ckxpma0evu2thjx2jkqjfycy3r38xfkgu3sz8u6kw
     - age1cvepfy7dpd408h7wn4thm23wzlwu3km67fzp3et2e3rrvurwjfsq60uf6r
     - age1xrr2y03ph2el9fwnvgngqujhf4kpcra3znlrcn90wte9nkea23wssqhzq7
+    - age17zxvenht6hadpgfl4smuf4kh4mpspp5w79e8qd4qyprnpwxp53cs3jhyj4
   path_regex: ^secrets/atuin/sync-address$
 - key_groups:
   - age:
@@ -111,7 +112,7 @@ creation_rules:
     - age1yubikey1q0znr9l27dq3wfu3ep2hhzujtjyfy2v86l2jew3murewkt6c4ajactg724a
     - age1yubikey1q2qs6sm4gghdr6qcfmgf4c0cct25p9mn5p9d3vejl4w0sgul0luzgkskpz7
     - age1xrr2y03ph2el9fwnvgngqujhf4kpcra3znlrcn90wte9nkea23wssqhzq7
-  path_regex: ^secrets/bird\.password$
+  path_regex: ^secrets/bgp/del\.vultr\.password$
 - key_groups:
   - age:
     - age1yubikey1q0kyddtpx2j980tggcjn8dnxjvn046zvaygfzfryc5cy560wwmnxwhzd7sj
@@ -156,6 +157,7 @@ creation_rules:
     - age1kyujec5hpyzrr4ld5ckxpma0evu2thjx2jkqjfycy3r38xfkgu3sz8u6kw
     - age1cvepfy7dpd408h7wn4thm23wzlwu3km67fzp3et2e3rrvurwjfsq60uf6r
     - age1xrr2y03ph2el9fwnvgngqujhf4kpcra3znlrcn90wte9nkea23wssqhzq7
+    - age17zxvenht6hadpgfl4smuf4kh4mpspp5w79e8qd4qyprnpwxp53cs3jhyj4
     - age1zj74mu46knf8zgp6fjtcy6um2w3lfxg4lyjkzkhz7c5jgj3e9uzsevusp4
     - age1s45dwj5ger9hrnta0rguvcetkc5zjws4zac9g89g2jwvvuttmfgs2dudue
   path_regex: ^secrets/dns/records\.json$
@@ -511,6 +513,7 @@ creation_rules:
     - age1kyujec5hpyzrr4ld5ckxpma0evu2thjx2jkqjfycy3r38xfkgu3sz8u6kw
     - age1cvepfy7dpd408h7wn4thm23wzlwu3km67fzp3et2e3rrvurwjfsq60uf6r
     - age1xrr2y03ph2el9fwnvgngqujhf4kpcra3znlrcn90wte9nkea23wssqhzq7
+    - age17zxvenht6hadpgfl4smuf4kh4mpspp5w79e8qd4qyprnpwxp53cs3jhyj4
   path_regex: ^secrets/tailscale/auth-key$
 - key_groups:
   - age:
@@ -535,6 +538,7 @@ creation_rules:
     - age1kyujec5hpyzrr4ld5ckxpma0evu2thjx2jkqjfycy3r38xfkgu3sz8u6kw
     - age1cvepfy7dpd408h7wn4thm23wzlwu3km67fzp3et2e3rrvurwjfsq60uf6r
     - age1xrr2y03ph2el9fwnvgngqujhf4kpcra3znlrcn90wte9nkea23wssqhzq7
+    - age17zxvenht6hadpgfl4smuf4kh4mpspp5w79e8qd4qyprnpwxp53cs3jhyj4
   path_regex: ^secrets/users/ishan-password$
 - key_groups:
   - age:

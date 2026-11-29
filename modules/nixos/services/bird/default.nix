@@ -16,12 +16,13 @@ in
     package = mkPackageOption pkgs "bird3" { };
     config = mkOption {
       type = types.lines;
-      description = "BIRD configuration. secrets/bird.password is included first and defines `bgp_password`.";
+      description = "BIRD configuration.";
     };
+    secretFile = mkOpt (types.nullOr types.str) null "Secret file included before the configuration.";
   };
   config = lib.mkIf cfg.enable {
-    sops.secrets.bird-config = {
-      sopsFile = repoFile "secrets/bird.password";
+    sops.secrets.bird-config = lib.mkIf (cfg.secretFile != null) {
+      sopsFile = repoFile cfg.secretFile;
       format = "binary";
       owner = "bird";
       group = "bird";
@@ -31,7 +32,7 @@ in
     services.bird = enabled // {
       inherit (cfg) package;
       config = ''
-        include "${secret.path}";
+        ${lib.optionalString (cfg.secretFile != null) ''include "${secret.path}";''}
         ${cfg.config}
       '';
       checkConfig = false;

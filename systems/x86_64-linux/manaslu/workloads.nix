@@ -123,6 +123,7 @@
   };
   bird = enabled // {
     config = builtins.readFile ./bird.conf;
+    secretFile = "secrets/bgp/del.vultr.password";
   };
   znc = enabled // {
     monitor.group = "DEL";

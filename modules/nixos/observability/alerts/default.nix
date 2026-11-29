@@ -26,7 +26,7 @@ in
     };
   };
 
-  config = mkIf cfg.enable {
+  config = mkIf (cfg.enable && config.${namespace}.backups.targets != { }) {
     sops.secrets.alerts-pushover = {
       sopsFile = repoFile cfg.credentialsSecret;
       format = "json";

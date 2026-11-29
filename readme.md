@@ -17,7 +17,7 @@ This is an attempt to fix all of that and get a more uniform flow for applicatio
 | kamet | Home | ASRock DeskMini X300W, AMD Ryzen 5 5600G, 500GB WD SN570 (OS) + 1TB WD SN770 (LVM pool) | actual, airtrail, atuin, bulwark, changedetection, copyparty, cups, garmin-sync, gitea-runner, huawei-sms, home-assistant, kavita, mathesar, netflector, openvscode-server, pvr-movies-monitor, ripe-atlas probes |
 | kanchenjunga | Home | AMD 5900x, 1TBx2 Samsung 970 EVO Plus NVMe, 2TB WD SN750, VFIO passthrough | VMs: win10, work |
 | manaslu | Delhi | Vultr VPS, 1 core, 2GB memory | BIRD, WireGuard, caddy, adguardhome, gatus, vaultwarden, freshrss, znc, PostgreSQL primary |
-| vaalserberg | Amsterdam | iFog VPS | BIRD (BGP with iFog) |
+| rimo | Amsterdam | iFog VPS | BIRD (BGP with iFog) |
 | minimal | — | x86_64 install ISO | Bootstrap image for new machines |
 
 Every host also runs ssh, tailscale and chrony.

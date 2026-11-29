@@ -300,7 +300,7 @@ in
       }
     ];
 
-    sops.secrets = {
+    sops.secrets = mkIf (targets != { }) {
       homelab-backups-restic-password = {
         sopsFile = repoFile cfg.passwordSecret;
         format = "binary";
@@ -310,7 +310,7 @@ in
         format = "binary";
       };
     };
-    environment.systemPackages = [ pkgs.restic ] ++ map mkWrapper (attrNames targets);
+    environment.systemPackages = optional (targets != { }) pkgs.restic ++ map mkWrapper (attrNames targets);
 
     systemd.services = (mapAttrs' mkGroupRunner activeGroups) // (mapAttrs' mkMaintenance maintainedTargets);
     systemd.timers =
