@@ -18,6 +18,7 @@ in
     inherit vms;
 
     profiles.server = enabled;
+    logging = enabled;
     metrics = enabled;
 
     hardware.vfio = enabled // {

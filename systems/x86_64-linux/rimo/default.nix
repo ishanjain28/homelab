@@ -11,7 +11,7 @@ in
 
   homelab = {
     profiles.server = enabled;
-    logging = {
+    logging = enabled // {
       hostVlan = 50;
       batchWait = "5m";
     };

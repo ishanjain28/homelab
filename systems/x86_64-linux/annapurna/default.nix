@@ -18,6 +18,7 @@ in
     inherit volumes;
 
     profiles.server = enabled;
+    logging = enabled;
     metrics = enabled // {
       intelGpu = enabled;
     };

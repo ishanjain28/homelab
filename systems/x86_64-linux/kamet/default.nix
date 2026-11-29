@@ -20,6 +20,7 @@ in
     inherit vms;
 
     profiles.server = enabled;
+    logging = enabled;
     metrics = enabled;
 
     services = workloads;
@@ -86,11 +87,6 @@ in
               }
             ];
           };
-          # "30-vb-vlan99-containers" = {
-          #   matchConfig.Name = "vb-a*"; # Matches nspawn default vbridge prefix
-          #   networkConfig.Bridge = "br0";
-          #   bridgeVLANs = [{ VLAN = [ 99 ]; }];
-          # };
         }
         (mkNetworkIf {
           name = "vlan99";

@@ -20,7 +20,6 @@ in
       system.remoteRescue = enabled;
       observability.alerts = enabled;
       services.chrony = enabled;
-      logging = enabled;
     };
 
     security.sudo.extraRules = [

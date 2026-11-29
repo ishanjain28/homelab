@@ -25,7 +25,7 @@ in
 
     profiles.server = enabled;
     services = workloads;
-    logging = {
+    logging = enabled // {
       hostVlan = 50;
       hostJournal = false;
       services = [ "caddy" ];
