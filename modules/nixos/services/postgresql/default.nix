@@ -67,6 +67,24 @@ let
           user: settings: map (group: "GRANT ${quoteIdent group} TO ${quoteIdent user};") settings.memberOf
         ) cfg.users
       )
+      ++ [
+        ''
+          DO $$
+          DECLARE role_name text;
+          BEGIN
+            FOR role_name IN
+              SELECT member.rolname
+              FROM pg_auth_members m
+              JOIN pg_roles member ON member.oid = m.member
+              WHERE m.roleid = 'pg_maintain'::regrole
+                AND member.rolname <> ALL (${sqlArray cfg.maintainers})
+            LOOP
+              EXECUTE format('REVOKE pg_maintain FROM %I', role_name);
+            END LOOP;
+          END $$;
+        ''
+      ]
+      ++ map (user: "GRANT pg_maintain TO ${quoteIdent user};") cfg.maintainers
       ++ mapAttrsToList (
         name: database:
         let
@@ -279,6 +297,7 @@ let
       referencedRoles = unique (
         cfg.readers
         ++ cfg.writers
+        ++ cfg.maintainers
         ++ concatLists (
           mapAttrsToList (_name: database: [ database.owner ] ++ database.readers ++ database.writers) cfg.databases
         )
@@ -386,6 +405,10 @@ in
       replicaOf = mkOpt (nullOr nonEmptyStr) null "Address of the primary this instance streams from.";
 
       extensions = mkOpt (listOf nonEmptyStr) [ ] "PostgreSQL extension packages installed into this instance.";
+
+      maintainers =
+        mkOpt (listOf nonEmptyStr) [ ]
+          "Roles granted pg_maintain so their database-wide VACUUM also covers shared catalogs.";
 
       settings = mkOpt (attrsOf (oneOf [
         bool

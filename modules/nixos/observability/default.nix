@@ -138,10 +138,16 @@ let
   hostEndpoints = mapAttrsToList (_id: host: {
     inherit (host) name;
     group = "Hosts";
-    interval = "30s";
+    interval = "20s";
+    client.timeout = "15s";
     url = "icmp://${host.name}${optionalString (host.domain != "") ".${host.domain}"}";
     conditions = [ "[CONNECTED] == true" ];
-    alerts = [ { type = "pushover"; } ];
+    alerts = [
+      {
+        type = "pushover";
+        failure-threshold = 6;
+      }
+    ];
   }) (optionalAttrs hostChecks fleet.hosts);
   serviceEndpoints = mapAttrsToList (
     _id: srv:

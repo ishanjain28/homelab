@@ -33,6 +33,7 @@ with lib.${namespace};
     options = [
       "nofail"
       "x-systemd.device-timeout=10s"
+      "X-fstrim.notrim"
     ];
   };
 

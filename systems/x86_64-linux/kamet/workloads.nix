@@ -173,7 +173,7 @@
     runtimeId = 30393;
   };
 
-  kavita = enabled // {
+  kavita = disabled // {
     networking = {
       vlans = [ 50 ];
       mode = "ipv6";

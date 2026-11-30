@@ -88,7 +88,7 @@ in
     version = 3;
     sec_name = "public";
     sec_level = "noAuthNoPriv";
-    timeout = "2s";
+    timeout = "5s";
     retries = 1;
     name = "switch";
     field = [
