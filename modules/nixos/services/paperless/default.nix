@@ -10,7 +10,6 @@ let
   srv = config.${namespace}.services;
   cfg = srv.paperless;
   environmentFile = "/run/container-secrets/paperless.env";
-  root = "/main/paperless";
 in
 {
   options.${namespace}.services.paperless = mkServiceOptions {
@@ -50,8 +49,6 @@ in
         user = cfg.runtimeUser.name;
         address = "::";
         port = cfg.networking.endpoints.web.port;
-        mediaDir = "${root}/media";
-        consumptionDir = "${root}/consume";
         inherit environmentFile;
         settings = {
           PAPERLESS_DBENGINE = "postgresql";
@@ -59,17 +56,11 @@ in
           PAPERLESS_DBUSER = cfg.database.name;
           PAPERLESS_TIME_ZONE = "Asia/Kolkata";
           PAPERLESS_OCR_LANGUAGE = "eng";
-          PAPERLESS_TRASH_DIR = "${root}/trash";
+          PAPERLESS_TRASH_DIR = "/var/lib/paperless/trash";
           PAPERLESS_CONSUMER_RECURSIVE = true;
           PAPERLESS_ENABLE_HTTP_REMOTE_USER = true;
         };
       };
-
-      systemd.services =
-        genAttrs [ "paperless-web" "paperless-task-queue" "paperless-scheduler" "paperless-consumer" ]
-          (_unit: {
-            serviceConfig.ReadWritePaths = [ "${root}/trash" ];
-          });
     };
   });
 }

@@ -457,7 +457,6 @@
       endpoints.web.from = [ "caddy" ];
     };
     runtimeId = 30387;
-    shares = [ "paperless" ];
     volumes = [ "paperless" ];
   };
 
@@ -491,7 +490,6 @@
       "wd-4tb"
       "shared"
       "emeraldbackups"
-      "paperless"
     ];
   };
 
