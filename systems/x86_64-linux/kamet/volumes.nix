@@ -4,8 +4,10 @@
     size = "512M";
     backup.groups = [
       "hourly"
+      "six-hourly"
       "daily"
-      "offsite"
+      "weekly"
+      "monthly"
     ];
   };
 
@@ -14,8 +16,10 @@
     mountPath = "/var/lib/changedetection-io";
     size = "1G";
     backup.groups = [
+      "six-hourly"
       "daily"
-      "offsite"
+      "weekly"
+      "monthly"
     ];
   };
 
@@ -23,8 +27,9 @@
     uuid = "6baec4af-fa52-4153-9e1d-c612777fdf9e";
     size = "20G";
     backup.groups = [
+      "six-hourly"
       "daily"
-      "offsite"
+      "weekly"
     ];
   };
 
@@ -33,8 +38,10 @@
     size = "5G";
     mode = "0755";
     backup.groups = [
+      "six-hourly"
       "daily"
-      "offsite"
+      "weekly"
+      "monthly"
     ];
   };
 
@@ -42,26 +49,23 @@
     uuid = "ce89f069-d9bf-49be-b318-f409d1162fae";
     mountPath = "/var/lib/ripe-atlas";
     size = "64M";
-    backup.groups = [
-      "daily"
-      "offsite"
-    ];
+    backup.groups = [ "weekly" ];
   };
 
   ripe-atlas-lte = {
     uuid = "a6a437a0-cb17-46c5-bd8b-c0a5ce983325";
     mountPath = "/var/lib/ripe-atlas";
     size = "64M";
-    backup.groups = [
-      "daily"
-      "offsite"
-    ];
+    backup.groups = [ "weekly" ];
   };
 
   kavita = {
     uuid = "8b4e4265-3fab-44f6-961f-062f8816c487";
     size = "10G";
-    backup.groups = [ "offsite-weekly" ];
+    backup.groups = [
+      "weekly"
+      "monthly"
+    ];
   };
 
   copyparty = {
@@ -76,8 +80,10 @@
     size = "512M";
     backup.groups = [
       "hourly"
+      "six-hourly"
       "daily"
-      "offsite"
+      "weekly"
+      "monthly"
     ];
   };
 
@@ -86,7 +92,7 @@
     size = "1G";
     backup.groups = [
       "daily"
-      "offsite"
+      "weekly"
     ];
   };
 
@@ -95,8 +101,10 @@
     mountPath = "/var/lib/hass";
     size = "5G";
     backup.groups = [
+      "six-hourly"
       "daily"
-      "offsite"
+      "weekly"
+      "monthly"
     ];
   };
 }

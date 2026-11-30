@@ -9,7 +9,46 @@ with lib;
 with lib.${namespace};
 let
   cfg = config.${namespace}.backups;
-  inherit (cfg) groups targets;
+  inherit (cfg) targets;
+  groups = {
+    hourly = {
+      frequency = "hourly";
+      keepLast = 24;
+      targets = [ "local" ];
+    };
+    six-hourly = {
+      frequency = "00/6:00";
+      keepLast = 20;
+      targets = [
+        "local"
+        "nas"
+      ];
+    };
+    daily = {
+      frequency = "02:00";
+      keepLast = 14;
+      targets = [
+        "nas"
+        "offsite"
+      ];
+    };
+    weekly = {
+      frequency = "Sun 03:00";
+      keepLast = 8;
+      targets = [
+        "nas"
+        "offsite"
+      ];
+    };
+    monthly = {
+      frequency = "*-*-01 04:00";
+      keepLast = 12;
+      targets = [
+        "nas"
+        "offsite"
+      ];
+    };
+  };
   registry = config.system.homelab.registry;
   volumes = config.${namespace}.volumes;
   volumeTool = getExe pkgs.${namespace}.volume;
@@ -24,7 +63,6 @@ let
       filterAttrs (_volumeId: volume: elem groupName volume.backup.groups) backedUpVolumes
     );
   activeGroups = filterAttrs (groupName: _group: groupVolumes groupName != [ ]) groups;
-  maintainedTargets = filterAttrs (_targetName: target: target.maintenance != null) targets;
 
   missingGroups = unique (
     flatten (
@@ -32,22 +70,8 @@ let
     )
   );
   missingTargets = unique (
-    mapAttrsToList (_groupName: group: group.target) (
-      filterAttrs (_groupName: group: !(hasAttr group.target targets)) groups
-    )
+    concatMap (group: filter (target: !(hasAttr target targets)) group.targets) (attrValues activeGroups)
   );
-  emptyKeepGroups = attrNames (filterAttrs (_groupName: group: keepOptions group.keep == [ ]) groups);
-
-  keepOption = name: value: optional (value > 0) "--keep-${name}=${toString value}";
-  keepOptions =
-    keep:
-    keepOption "last" keep.last
-    ++ keepOption "hourly" keep.hourly
-    ++ keepOption "daily" keep.daily
-    ++ keepOption "weekly" keep.weekly
-    ++ keepOption "monthly" keep.monthly
-    ++ keepOption "yearly" keep.yearly
-    ++ optional (keep.within != null) "--keep-within=${keep.within}";
 
   resticEnvironment = targetName: {
     RESTIC_REPOSITORY = targets.${targetName}.repository;
@@ -57,34 +81,38 @@ let
     RCLONE_CONFIG = config.sops.secrets.homelab-backups-rclone.path;
   };
 
+  useTarget = targetName: ''
+    ${toShellVars (resticEnvironment targetName)}
+    export ${concatStringsSep " " (attrNames (resticEnvironment targetName))}
+  '';
+
+  forEachTarget =
+    targetNames: command: concatMapStrings (targetName: "${useTarget targetName}${command} || failed=1\n") targetNames;
+
   mkResticService =
     {
-      targetName,
+      targetNames,
       description,
       script,
       serviceConfig ? { },
     }:
-    let
-      target = targets.${targetName};
-    in
     {
       inherit description;
       script = ''
-        ${restic} cat config > /dev/null 2>&1 || ${restic} init
-        ${restic} unlock
+        failed=0
+        ${forEachTarget targetNames "{ ${restic} cat config > /dev/null 2>&1 || ${restic} init; } && ${restic} unlock"}
       ''
       + script;
-      environment = resticEnvironment targetName;
       path = [ pkgs.rclone ];
       inherit (cfg) onFailure;
       restartIfChanged = false;
       wants = [ "network-online.target" ];
       after = [ "network-online.target" ];
-      unitConfig.RequiresMountsFor = target.requiresMountsFor;
+      unitConfig.RequiresMountsFor = concatMap (targetName: targets.${targetName}.requiresMountsFor) targetNames;
       serviceConfig = {
         Type = "oneshot";
         TimeoutStartSec = "2h";
-        CacheDirectory = "restic/${targetName}";
+        CacheDirectory = map (targetName: "restic/${targetName}") targetNames;
         Nice = 19;
         IOSchedulingClass = "idle";
       }
@@ -92,12 +120,12 @@ let
     };
 
   mkTimer =
-    name: onCalendar: randomizedDelaySec:
+    name: onCalendar:
     nameValuePair name {
       wantedBy = [ "timers.target" ];
       timerConfig = {
         OnCalendar = onCalendar;
-        RandomizedDelaySec = randomizedDelaySec;
+        RandomizedDelaySec = "15m";
         Persistent = true;
       };
     };
@@ -127,7 +155,7 @@ let
       volumesByOwner = groupBy (volume: volume.ownerService) (groupVolumes groupName);
       runOwner = owner: ownerVolumes: ''
         if ${volumeTool} backup-prepare --group ${groupName} --owner ${owner}; then
-          ${concatMapStringsSep "\n" (volume: "${backupCommand groupName volume} || failed=1") ownerVolumes}
+          ${concatMapStrings (volume: forEachTarget group.targets (backupCommand groupName volume)) ownerVolumes}
         else
           failed=1
         fi
@@ -135,12 +163,11 @@ let
       '';
     in
     nameValuePair "homelab-backup-${groupName}" (mkResticService {
-      targetName = group.target;
+      targetNames = group.targets;
       description = "Run backup group '${groupName}'";
       script = ''
-        failed=0
         ${concatStringsSep "\n" (mapAttrsToList runOwner volumesByOwner)}
-        ${restic} forget --quiet --retry-lock=1h --tag=group:${groupName} --group-by=tags,paths ${concatStringsSep " " (keepOptions group.keep)} || failed=1
+        ${forEachTarget group.targets "${restic} forget --quiet --retry-lock=1h --tag=group:${groupName} --group-by=tags,paths --keep-last=${toString group.keepLast}"}
         exit "$failed"
       '';
       serviceConfig.ExecStopPost = map (
@@ -151,21 +178,18 @@ let
   mkMaintenance =
     targetName: target:
     nameValuePair "homelab-backup-maintenance-${targetName}" (mkResticService {
-      inherit targetName;
+      targetNames = [ targetName ];
       description = "Prune and check backup target '${targetName}'";
       script = ''
         ${restic} prune --retry-lock=1h
-        ${restic} check --retry-lock=1h ${
-          optionalString (target.maintenance.readDataSubset != null) "--read-data-subset=${target.maintenance.readDataSubset}"
-        }
+        ${restic} check --retry-lock=1h --read-data-subset=${target.maintenance.readDataSubset}
       '';
     });
 
   mkWrapper =
     targetName:
     pkgs.writeShellScriptBin "restic-${targetName}" ''
-      ${toShellVars (resticEnvironment targetName)}
-      export ${concatStringsSep " " (attrNames (resticEnvironment targetName))}
+      ${useTarget targetName}
       export PATH=${pkgs.rclone}/bin:$PATH
       exec ${restic} "$@"
     '';
@@ -182,21 +206,12 @@ in
               description = "Restic repository location.";
             };
             requiresMountsFor = mkOpt (types.listOf types.str) [ ] "Mount points that must be present before this target is used.";
-            maintenance = mkOption {
-              type = types.nullOr (
-                types.submodule {
-                  options = {
-                    onCalendar = mkOpt types.str "weekly" "Prune and check schedule.";
-                    readDataSubset = mkOption {
-                      type = types.nullOr types.str;
-                      default = "5%";
-                      description = "Restic data subset read per check; null checks structure only.";
-                    };
-                  };
-                }
-              );
-              default = null;
-              description = "Prune and check this repository from this host; exactly one host per repository should set it.";
+            maintenance = {
+              onCalendar = mkOption {
+                type = types.nonEmptyStr;
+                description = "Prune and check schedule.";
+              };
+              readDataSubset = mkOpt types.nonEmptyStr "5%" "Restic data subset read per check.";
             };
           };
         }
@@ -204,47 +219,6 @@ in
       default = { };
       description = "Named Restic repositories.";
     };
-
-    groups = mkOption {
-      type = types.attrsOf (
-        types.submodule {
-          options = {
-            target = mkOption {
-              type = types.nonEmptyStr;
-              description = "Backup target that receives this group's snapshots.";
-            };
-            onCalendar = mkOption {
-              type = types.str;
-              description = "systemd calendar expression for this group's schedule.";
-            };
-            randomizedDelaySec = mkOpt types.str "0" "Maximum timer delay added to each run.";
-            keep = {
-              last = mkOpt types.ints.unsigned 0 "Most recent snapshots to retain per volume.";
-              hourly = mkOpt types.ints.unsigned 0 "Hourly snapshots to retain per volume.";
-              daily = mkOpt types.ints.unsigned 0 "Daily snapshots to retain per volume.";
-              weekly = mkOpt types.ints.unsigned 0 "Weekly snapshots to retain per volume.";
-              monthly = mkOpt types.ints.unsigned 0 "Monthly snapshots to retain per volume.";
-              yearly = mkOpt types.ints.unsigned 0 "Yearly snapshots to retain per volume.";
-              within = mkOption {
-                type = types.nullOr types.str;
-                default = null;
-                description = "Restic duration within which every snapshot is retained, such as 30d or 1y2m.";
-              };
-            };
-          };
-        }
-      );
-      default = { };
-      description = "Backup groups: a schedule and retention policy that volumes opt into.";
-    };
-
-    passwordSecret =
-      mkOpt types.nonEmptyStr "secrets/backups/restic.password"
-        "Secret file containing the Restic password shared by all targets.";
-
-    rcloneConfigSecret =
-      mkOpt types.nonEmptyStr "secrets/backups/rclone.conf"
-        "Secret file containing the rclone config used by rclone: repositories.";
 
     onFailure = mkOption {
       type = types.listOf types.str;
@@ -263,31 +237,25 @@ in
         assertion = missingTargets == [ ];
         message = "Backup groups reference missing homelab backup targets: ${concatStringsSep ", " missingTargets}";
       }
-      {
-        assertion = emptyKeepGroups == [ ];
-        message = "Backup groups must retain at least one snapshot: ${concatStringsSep ", " emptyKeepGroups}";
-      }
     ];
 
     sops.secrets = mkIf (targets != { }) {
       homelab-backups-restic-password = {
-        sopsFile = repoFile cfg.passwordSecret;
+        sopsFile = repoFile "secrets/backups/restic.password";
         format = "binary";
       };
       homelab-backups-rclone = {
-        sopsFile = repoFile cfg.rcloneConfigSecret;
+        sopsFile = repoFile "secrets/backups/rclone.conf";
         format = "binary";
       };
     };
     environment.systemPackages = optional (targets != { }) pkgs.restic ++ map mkWrapper (attrNames targets);
 
-    systemd.services = (mapAttrs' mkGroupRunner activeGroups) // (mapAttrs' mkMaintenance maintainedTargets);
+    systemd.services = (mapAttrs' mkGroupRunner activeGroups) // (mapAttrs' mkMaintenance targets);
     systemd.timers =
-      (mapAttrs' (
-        groupName: group: mkTimer "homelab-backup-${groupName}" group.onCalendar group.randomizedDelaySec
-      ) activeGroups)
+      (mapAttrs' (groupName: group: mkTimer "homelab-backup-${groupName}" group.frequency) activeGroups)
       // (mapAttrs' (
-        targetName: target: mkTimer "homelab-backup-maintenance-${targetName}" target.maintenance.onCalendar "0"
-      ) maintainedTargets);
+        targetName: target: mkTimer "homelab-backup-maintenance-${targetName}" target.maintenance.onCalendar
+      ) targets);
   };
 }

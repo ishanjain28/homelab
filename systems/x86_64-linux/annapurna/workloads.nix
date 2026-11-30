@@ -752,4 +752,18 @@
     runtimeId = 36931;
   };
 
+  restic-server = enabled // {
+    networking = {
+      vlans = [ 99 ];
+      mode = "ipv6";
+      internet = false;
+      endpoints.web.from = [
+        "@mgmt"
+        "@manaslu"
+      ];
+    };
+    shares = [ "homelab-backups" ];
+    runtimeId = 30401;
+  };
+
 }

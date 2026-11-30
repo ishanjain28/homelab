@@ -64,6 +64,10 @@ in
         hostPath = "/main/emeraldbackups";
         gid = 30386;
       };
+      homelab-backups = {
+        hostPath = "/main/homelab-backups";
+        gid = 30402;
+      };
     };
 
     hardware.vfio = enabled // {

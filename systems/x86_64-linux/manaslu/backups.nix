@@ -4,7 +4,7 @@
     maintenance.onCalendar = "Sun 00:30";
   };
 
-  targets.gdrive = {
+  targets.offsite = {
     repository = "rclone:gdrive:manaslu";
     maintenance = {
       onCalendar = "Sun 06:00";
@@ -12,26 +12,8 @@
     };
   };
 
-  groups = {
-    hourly = {
-      target = "local";
-      onCalendar = "hourly";
-      randomizedDelaySec = "5m";
-      keep = {
-        hourly = 48;
-        daily = 14;
-      };
-    };
-
-    offsite = {
-      target = "gdrive";
-      onCalendar = "*-*-* 03:00";
-      randomizedDelaySec = "60m";
-      keep = {
-        daily = 7;
-        weekly = 4;
-        monthly = 12;
-      };
-    };
+  targets.nas = {
+    repository = "rest:http://restic-server:8000/manaslu";
+    maintenance.onCalendar = "Sun 01:30";
   };
 }

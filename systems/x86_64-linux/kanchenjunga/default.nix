@@ -3,7 +3,6 @@ with lib;
 with lib.${namespace};
 let
   hostName = "kanchenjunga";
-  backups = import ./backups.nix;
   vms = import ./vms.nix { inherit lib namespace; };
 in
 {
@@ -14,7 +13,6 @@ in
   ];
 
   homelab = {
-    inherit backups;
     inherit vms;
 
     profiles.server = enabled;
