@@ -18,6 +18,7 @@ in
   config = mkIf cfg.enable {
     services.chrony = enabled // {
       enableRTCTrimming = false;
+      enableMemoryLocking = false;
       enableNTS = true;
       extraConfig = ''
         makestep 1.0 3
