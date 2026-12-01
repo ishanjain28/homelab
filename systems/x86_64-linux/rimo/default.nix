@@ -63,7 +63,5 @@ in
     };
   };
 
-  networking.firewall.interfaces.ixp.allowedTCPPorts = [ 179 ];
-
   system.stateVersion = "26.11";
 }
