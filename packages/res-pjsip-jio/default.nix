@@ -4,8 +4,8 @@ let
     domain = "git.ishanjain.me";
     owner = "ishan";
     repo = "pjsip-jio-plugin";
-    rev = "3b0a5872416a156decad29eb18b03b58b4708cd9";
-    hash = "sha256-H3jA2HGw5eW3wDX2z02+0+0IH6Jik2U3tlaNj6AgojI=";
+    rev = "13df4c25a91717f4c9d5a3c02ec9f8661d621a0d";
+    hash = "sha256-n8WkX83jvdZ6SNAoOCh+tS4lAv0+KNc/5NBCje8X43w=";
   };
 in
 pkgs.asterisk.overrideAttrs (old: {

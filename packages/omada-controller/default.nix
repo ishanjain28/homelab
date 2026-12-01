@@ -19,10 +19,10 @@ let
     '';
   };
   mongodb = pkgs.mongodb-ce.overrideAttrs (old: {
-    version = "5.0.26";
+    version = "5.0.31";
     src = pkgs.fetchurl {
-      url = "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-debian11-5.0.26.tgz";
-      hash = "sha256-gZai6ZhL1824oQuTAL/f1CDUnsK6jWJQrc/6BHccRgc=";
+      url = "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-debian11-5.0.31.tgz";
+      hash = "sha256-cqcgig4OmiXaJLVK2DQ0qd/o+gacR0OZSgaGWkJ6HWQ=";
     };
     buildInputs = old.buildInputs ++ [
       openssl11

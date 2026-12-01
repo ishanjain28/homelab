@@ -7,7 +7,7 @@ in
 pkgs.buildGoModule {
   inherit pname version src;
 
-  vendorHash = "sha256-uIRfVBGDOIBiXDQsOW8g7C2muEPDTAVsrNmqRe1EKVI=";
+  vendorHash = "sha256-lwYsVj9HlBWJLdru9UheHEmrFwwEmsgFt3FJxGI2tUI=";
 
   postPatch = ''
     go mod edit -require=github.com/caddyserver/caddy/v2@v${version}
