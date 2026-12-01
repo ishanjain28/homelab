@@ -18,6 +18,7 @@ let
     bashInteractive
     cargo
     clippy
+    cmake
     coreutils
     curl
     fd
@@ -27,6 +28,7 @@ let
     gcc
     git
     gnugrep
+    gnumake
     gnused
     gnutar
     go
@@ -40,6 +42,7 @@ let
     nixd
     nixfmt
     openssh
+    pkg-config
     ripgrep
     rsync
     rust-analyzer
@@ -48,6 +51,12 @@ let
     unzip
     wget
     zip
+  ];
+  devLibraries = with pkgs; [
+    openssl
+    sqlite
+    z3
+    zlib
   ];
 in
 {
@@ -110,6 +119,12 @@ in
       environment = {
         HOME = stateDir;
         SHELL = "${pkgs.fish}/bin/fish";
+        RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
+        LIBCLANG_PATH = "${getLib pkgs.llvmPackages.libclang}/lib";
+        BINDGEN_EXTRA_CLANG_ARGS = "-isystem ${getDev pkgs.stdenv.cc.libc}/include";
+        CPATH = makeSearchPathOutput "dev" "include" devLibraries;
+        LIBRARY_PATH = makeLibraryPath devLibraries;
+        PKG_CONFIG_PATH = makeSearchPathOutput "dev" "lib/pkgconfig" devLibraries;
       };
 
       serviceConfig = {
@@ -122,7 +137,11 @@ in
 
         environment.systemPackages = shellPackages;
 
-        nix = mkForce enabled;
+        nix = {
+          enable = mkForce true;
+          nixPath = [ "nixpkgs=${pkgs.path}" ];
+          settings.nix-path = [ "nixpkgs=${pkgs.path}" ];
+        };
         programs.fish = enabled // {
           interactiveShellInit = fishKeyBindings;
         };

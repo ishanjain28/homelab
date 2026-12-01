@@ -26,11 +26,7 @@
   openvscode-server = {
     uuid = "6baec4af-fa52-4153-9e1d-c612777fdf9e";
     size = "20G";
-    backup.groups = [
-      "six-hourly"
-      "daily"
-      "weekly"
-    ];
+    backup.groups = [ "daily-nas" ];
   };
 
   cups = {

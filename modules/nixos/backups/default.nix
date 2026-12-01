@@ -32,6 +32,11 @@ let
         "offsite"
       ];
     };
+    daily-nas = {
+      frequency = "02:00";
+      keepLast = 4;
+      targets = [ "nas" ];
+    };
     weekly = {
       frequency = "Sun 03:00";
       keepLast = 8;
