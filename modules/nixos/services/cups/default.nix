@@ -19,15 +19,6 @@ let
         --replace-fail '*Throughput:            "1"' '*Throughput:            "15"'
     '';
   });
-  airscanConfig = pkgs.writeTextDir "etc/sane.d/airscan.conf" ''
-    [devices]
-
-    [options]
-    discovery = enable
-    protocol = auto
-    ws-discovery = fast
-    pretend-local = true
-  '';
 in
 {
   options.${namespace}.services.cups = mkServiceOptions {
@@ -135,12 +126,17 @@ in
         ];
       };
 
-      hardware.sane = {
-        extraBackends = [
-          pkgs.sane-airscan
-          airscanConfig
-        ];
-      };
+      hardware.sane.extraBackends = [ pkgs.sane-airscan ];
+
+      environment.etc."sane.d/airscan.conf".text = ''
+        [devices]
+
+        [options]
+        discovery = enable
+        protocol = auto
+        ws-discovery = fast
+        pretend-local = true
+      '';
 
       services.saned = enabled // {
         # Network policy is enforced between VLANs by the router.

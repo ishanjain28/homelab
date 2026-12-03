@@ -37,7 +37,7 @@ in
     };
     resources = {
       CPUQuota = "200%";
-      MemoryMax = "768M";
+      MemoryMax = "1G";
       TasksMax = 512;
     };
 
