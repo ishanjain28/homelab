@@ -17,7 +17,7 @@
     flake-utils.url = "github:numtide/flake-utils";
 
     flake-utils-plus = {
-      url = "github:gytis-ivaskevicius/flake-utils-plus";
+      url = "github:gytis-ivaskevicius/flake-utils-plus/a00f6f51907b5c74d2fde086b10b19d446d15717";
       inputs.flake-utils.follows = "flake-utils";
     };
 
