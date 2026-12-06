@@ -11,11 +11,11 @@ in
 
   homelab = {
     profiles.server = enabled;
-    logging = enabled // {
+    logging = disabled // {
       hostVlan = 50;
       batchWait = "5m";
     };
-    metrics = enabled // {
+    metrics = disabled // {
       sensors = disabled;
       batchWait = "5m";
     };
