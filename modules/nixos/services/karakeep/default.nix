@@ -64,6 +64,7 @@ in
           PORT = toString cfg.networking.endpoints.web.port;
           DISABLE_NEW_RELEASE_CHECK = "true";
           HOSTNAME = "::";
+          LOG_LEVEL = "warn";
         };
       };
 

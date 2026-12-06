@@ -79,6 +79,7 @@ in
           APP_DIR = "${pkgs.${namespace}.browserless}/lib/node_modules/browserless-chrome";
           CHROME_BINARY_LOCATION = "${pkgs.chromium}/bin/chromium";
           CONNECTION_TIMEOUT = "60000";
+          DEBUG = "-*";
           HOST = "127.0.0.1";
           LANG = "C.UTF-8";
           NODE_ENV = "production";

@@ -100,6 +100,7 @@ in
       GF_AUTH_LDAP_CONFIG_FILE = ldapConfigPath;
       GF_SERVER_HTTP_ADDR = "0.0.0.0";
       GF_SERVER_HTTP_PORT = toString cfg.networking.endpoints.web.port;
+      GF_LOG_FILTERS = "search-manifest-watcher:error";
     };
 
     serviceConfig = {
