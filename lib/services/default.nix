@@ -106,6 +106,8 @@ let
         TimeoutStopSec = mkForce "3min";
       }
       // resources;
+
+      systemd.services.systemd-machined.stopIfChanged = false;
     };
 
   genContainerDefaults =
