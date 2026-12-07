@@ -147,6 +147,7 @@ in
           5432
           25000
         ];
+        wg-route64.allowedTCPPorts = [ 179 ];
       };
     };
   };

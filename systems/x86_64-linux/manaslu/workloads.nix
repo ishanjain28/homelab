@@ -145,6 +145,9 @@
         configFile = "secrets/wireguard/del-ams.conf";
         listenPort = 51378;
       };
+      wg-route64 = enabled // {
+        configFile = "secrets/wireguard/del-route64.conf";
+      };
     };
   };
 }
