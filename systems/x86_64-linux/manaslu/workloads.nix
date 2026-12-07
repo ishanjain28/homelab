@@ -141,7 +141,7 @@
         configFile = "secrets/wireguard/del-ipv6.conf";
         listenPort = 51377;
       };
-      wg-rimo = enabled // {
+      wg-rimo = disabled // {
         configFile = "secrets/wireguard/del-ams.conf";
         listenPort = 51378;
       };

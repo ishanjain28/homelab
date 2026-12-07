@@ -6,7 +6,8 @@ in
   mkDeploy =
     { self, fleetRegistry }:
     let
-      hosts = self.nixosConfigurations;
+      # rimo is retired; its config stays in the repo until it is deleted.
+      hosts = builtins.removeAttrs self.nixosConfigurations [ "rimo" ];
       nodes = builtins.deepSeq fleetRegistry.volumes (
         builtins.mapAttrs (_: machine: {
           hostname = machine.config.networking.hostName;

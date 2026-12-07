@@ -192,7 +192,7 @@ in
     '';
   };
 
-  networking.nftables.tables.wg-rimo = {
+  networking.nftables.tables.wg-rimo = disabled // {
     family = "inet";
     content = ''
       chain forward {

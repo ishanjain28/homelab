@@ -84,18 +84,13 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect x="0.0" y="0.0" width="1760.0" height="1660.0" rx="0" class="bg"/>
 <text x="24.0" y="46.0" class="title" text-anchor="start">Ishan's Homelab</text>
 <text x="24.0" y="68.0" class="sub" text-anchor="start">Hosts, network, devices and services, with traffic flows and colour-coded VLANs.</text>
-<rect x="20" y="84" width="310" height="154" rx="14" class="site"/>
+<rect x="20" y="84" width="310" height="112" rx="14" class="site"/>
 <text x="36.0" y="104.0" class="sitel" text-anchor="start">AMSTERDAM</text>
-<rect x="30.0" y="116.0" width="290.0" height="113.0" rx="10" class="host"/>
-<text x="44.0" y="143.0" class="ht" text-anchor="start">rimo</text>
-<text x="92.0" y="143.0" class="hs" text-anchor="start">iFog VPS, x86_64 NixOS</text>
-<rect x="42.0" y="162.0" width="266.0" height="55.0" rx="7" class="grp"/>
-<text x="51.0" y="177.0" class="gt" text-anchor="start">ROUTING</text>
-<rect x="50.0" y="184.0" width="122.0" height="22.0" rx="5" class="chip"/>
-<text x="58.0" y="199.0" class="ct" text-anchor="start">BIRD, AS199347</text>
-<rect x="178.0" y="184.0" width="122.0" height="22.0" rx="5" class="chip"/>
-<text x="186.0" y="199.0" class="ct" text-anchor="start">iFog IXP peering</text>
-<path d="M320.0,128.0 L700.0,128.0" class="phy"/>
+<rect x="40.0" y="120.0" width="270.0" height="60.0" rx="8" class="box"/>
+<text x="175.0" y="147.0" class="bt" text-anchor="middle">ROUTE64, r2-ams-nl</text>
+<text x="175.0" y="163.0" class="bs" text-anchor="middle">BGP transit, AS212895</text>
+<path d="M310.0,150.0 L700.0,150.0" class="wg"/>
+<text x="340.0" y="142.0" class="elwg" text-anchor="start">WireGuard to manaslu, BGP</text>
 <path d="M68,300 h174 a28,28 0 0 1 0,56 h-174 a28,28 0 0 1 0,-56 z" class="box"/>
 <text x="155.0" y="325.0" class="bt" text-anchor="middle">Google Drive</text>
 <text x="155.0" y="341.0" class="bs" text-anchor="middle">restic offsite copies</text>
@@ -144,7 +139,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect x="1282.0" y="406.0" width="210.0" height="22.0" rx="5" class="chip"/>
 <text x="1290.0" y="421.0" class="ct" text-anchor="start">BIRD, AS199347</text>
 <rect x="1498.0" y="406.0" width="210.0" height="22.0" rx="5" class="chip"/>
-<text x="1506.0" y="421.0" class="ct" text-anchor="start">WireGuard to home</text>
+<text x="1506.0" y="421.0" class="ct" text-anchor="start">WireGuard: home, Route64</text>
 <path d="M1028.0,128.0 L1262.0,128.0" class="phy"/>
 <text x="1040.0" y="120.0" class="el" text-anchor="start">BGP announces home IPv6</text>
 <text x="1040.0" y="146.0" class="el" text-anchor="start">public HTTPS for Delhi</text>
@@ -389,7 +384,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text x="791.0" y="1210.0" class="ct" text-anchor="start">Tracearr</text>
 <circle cx="903.7" cy="1206.0" r="4" fill="#7c3aed" class="v50"/>
 <path d="M886.6666666666665,1203 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="890.6666666666665" cy="1203" rx="4" ry="2" class="pgcyl"/>
-<rect x="932.7" y="946.0" width="285.3" height="55.0" rx="7" class="grp"/>
+<rect x="932.7" y="946.0" width="285.3" height="82.0" rx="7" class="grp"/>
 <text x="941.7" y="961.0" class="gt" text-anchor="start">DATA</text>
 <rect x="940.7" y="968.0" width="131.7" height="22.0" rx="5" class="chip"/>
 <text x="948.7" y="983.0" class="ct" text-anchor="start">Postgres primary</text>
@@ -397,34 +392,37 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect x="1078.3" y="968.0" width="131.7" height="22.0" rx="5" class="chip"/>
 <text x="1086.3" y="983.0" class="ct" text-anchor="start">Postgres mirror</text>
 <circle cx="1199.0" cy="979.0" r="4" fill="#7c3aed" class="v50"/>
-<rect x="932.7" y="1011.0" width="285.3" height="109.0" rx="7" class="grp"/>
-<text x="941.7" y="1026.0" class="gt" text-anchor="start">OBSERVABILITY</text>
-<rect x="940.7" y="1033.0" width="131.7" height="22.0" rx="5" class="chip"/>
-<text x="948.7" y="1048.0" class="ct" text-anchor="start">VictoriaMetrics</text>
-<circle cx="1061.3" cy="1044.0" r="4" fill="#7c3aed" class="v50"/>
-<rect x="1078.3" y="1033.0" width="131.7" height="22.0" rx="5" class="chip"/>
-<text x="1086.3" y="1048.0" class="ct" text-anchor="start">VictoriaLogs</text>
-<circle cx="1199.0" cy="1044.0" r="4" fill="#475569" class="v99"/>
-<circle cx="1189.0" cy="1044.0" r="4" fill="#7c3aed" class="v50"/>
+<rect x="940.7" y="995.0" width="131.7" height="22.0" rx="5" class="chip"/>
+<text x="948.7" y="1010.0" class="ct" text-anchor="start">restic REST server</text>
+<circle cx="1061.3" cy="1006.0" r="4" fill="#475569" class="v99"/>
+<rect x="932.7" y="1038.0" width="285.3" height="109.0" rx="7" class="grp"/>
+<text x="941.7" y="1053.0" class="gt" text-anchor="start">OBSERVABILITY</text>
 <rect x="940.7" y="1060.0" width="131.7" height="22.0" rx="5" class="chip"/>
-<text x="948.7" y="1075.0" class="ct" text-anchor="start">Grafana</text>
+<text x="948.7" y="1075.0" class="ct" text-anchor="start">VictoriaMetrics</text>
 <circle cx="1061.3" cy="1071.0" r="4" fill="#7c3aed" class="v50"/>
-<path d="M1044.3333333333333,1068 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="1048.3333333333333" cy="1068" rx="4" ry="2" class="pgcyl"/>
 <rect x="1078.3" y="1060.0" width="131.7" height="22.0" rx="5" class="chip"/>
-<text x="1086.3" y="1075.0" class="ct" text-anchor="start">Gatus</text>
-<circle cx="1199.0" cy="1071.0" r="4" fill="#b45309" class="v140"/>
-<circle cx="1189.0" cy="1071.0" r="4" fill="#475569" class="v99"/>
-<circle cx="1179.0" cy="1071.0" r="4" fill="#db2777" class="v70"/>
-<circle cx="1169.0" cy="1071.0" r="4" fill="#7c3aed" class="v50"/>
-<circle cx="1159.0" cy="1071.0" r="4" fill="#2563eb" class="v10"/>
+<text x="1086.3" y="1075.0" class="ct" text-anchor="start">VictoriaLogs</text>
+<circle cx="1199.0" cy="1071.0" r="4" fill="#475569" class="v99"/>
+<circle cx="1189.0" cy="1071.0" r="4" fill="#7c3aed" class="v50"/>
 <rect x="940.7" y="1087.0" width="131.7" height="22.0" rx="5" class="chip"/>
-<text x="948.7" y="1102.0" class="ct" text-anchor="start">Alloy syslog</text>
-<circle cx="1061.3" cy="1098.0" r="4" fill="#475569" class="v99"/>
-<circle cx="1051.3" cy="1098.0" r="4" fill="#7c3aed" class="v50"/>
+<text x="948.7" y="1102.0" class="ct" text-anchor="start">Grafana</text>
+<circle cx="1061.3" cy="1098.0" r="4" fill="#7c3aed" class="v50"/>
+<path d="M1044.3333333333333,1095 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="1048.3333333333333" cy="1095" rx="4" ry="2" class="pgcyl"/>
 <rect x="1078.3" y="1087.0" width="131.7" height="22.0" rx="5" class="chip"/>
-<text x="1086.3" y="1102.0" class="ct" text-anchor="start">Telegraf SNMP</text>
-<circle cx="1199.0" cy="1098.0" r="4" fill="#475569" class="v99"/>
-<circle cx="1189.0" cy="1098.0" r="4" fill="#7c3aed" class="v50"/>
+<text x="1086.3" y="1102.0" class="ct" text-anchor="start">Gatus</text>
+<circle cx="1199.0" cy="1098.0" r="4" fill="#b45309" class="v140"/>
+<circle cx="1189.0" cy="1098.0" r="4" fill="#475569" class="v99"/>
+<circle cx="1179.0" cy="1098.0" r="4" fill="#db2777" class="v70"/>
+<circle cx="1169.0" cy="1098.0" r="4" fill="#7c3aed" class="v50"/>
+<circle cx="1159.0" cy="1098.0" r="4" fill="#2563eb" class="v10"/>
+<rect x="940.7" y="1114.0" width="131.7" height="22.0" rx="5" class="chip"/>
+<text x="948.7" y="1129.0" class="ct" text-anchor="start">Alloy syslog</text>
+<circle cx="1061.3" cy="1125.0" r="4" fill="#475569" class="v99"/>
+<circle cx="1051.3" cy="1125.0" r="4" fill="#7c3aed" class="v50"/>
+<rect x="1078.3" y="1114.0" width="131.7" height="22.0" rx="5" class="chip"/>
+<text x="1086.3" y="1129.0" class="ct" text-anchor="start">Telegraf SNMP</text>
+<circle cx="1199.0" cy="1125.0" r="4" fill="#475569" class="v99"/>
+<circle cx="1189.0" cy="1125.0" r="4" fill="#7c3aed" class="v50"/>
 <path d="M1070.0,734.0 L1070.0,900.0" class="air"/>
 <rect x="1290.0" y="900.0" width="430.0" height="562.0" rx="10" class="host"/>
 <text x="1304.0" y="927.0" class="ht" text-anchor="start">kamet</text>
@@ -559,12 +557,12 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <circle cx="1042.0" cy="796.0" r="4" fill="#dc2626" class="v160"/>
 <path d="M777.0,979.0 L782.0,979.0" class="sso" marker-end="url(#a-sso)"/>
 <path d="M848.8,990.0 L848.8,995.0" class="sso" marker-end="url(#a-sso)"/>
-<path d="M1290.0,973.5 L1220.0,973.5" class="db" marker-end="url(#a-db)"/>
-<text x="1286.0" y="967.5" class="eldb" text-anchor="end">Postgres</text>
-<path d="M1290.0,1065.5 L1220.0,1065.5" class="tel" marker-end="url(#a-tel)"/>
-<path d="M1290.0,1556.0 L1240.0,1556.0 L1240.0,1065.5" class="tel"/>
-<text x="1286.0" y="1059.5" class="eltel" text-anchor="end">metrics</text>
-<text x="1286.0" y="1081.5" class="eltel" text-anchor="end">and logs</text>
+<path d="M1290.0,987.0 L1220.0,987.0" class="db" marker-end="url(#a-db)"/>
+<text x="1286.0" y="981.0" class="eldb" text-anchor="end">Postgres</text>
+<path d="M1290.0,1092.5 L1220.0,1092.5" class="tel" marker-end="url(#a-tel)"/>
+<path d="M1290.0,1556.0 L1240.0,1556.0 L1240.0,1092.5" class="tel"/>
+<text x="1286.0" y="1086.5" class="eltel" text-anchor="end">metrics</text>
+<text x="1286.0" y="1108.5" class="eltel" text-anchor="end">and logs</text>
 <text x="940.7" y="1214.0" class="eling" text-anchor="start">Caddy also serves kamet's apps</text>
 <path d="M1202.0,1210.0 L1288.0,1210.0" class="ing" marker-end="url(#a-ing)"/>
 <rect x="330.0" y="1266.0" width="900.0" height="262.0" rx="10" class="grp"/>
