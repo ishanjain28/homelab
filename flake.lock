@@ -1,5 +1,24 @@
 {
   "nodes": {
+    "asterisk-jio": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1794637058,
+        "narHash": "sha256-SkUBu6t09Owj/YTjVhe6tmHFxMa3xsSWeWe0vXBcF3w=",
+        "owner": "yash-garg",
+        "repo": "asterisk-jio",
+        "rev": "1630f44f80b0109e7ca787c7ae3bb11006d3dc1c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yash-garg",
+        "ref": "v0.2.0",
+        "repo": "asterisk-jio",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -391,6 +410,22 @@
     },
     "nixpkgs": {
       "locked": {
+        "lastModified": 1793977579,
+        "narHash": "sha256-WrSODdZFVIs/Hh2NzC0bY+ROByi0bATg8WfePX8dPj8=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "4fe25e12eb9f4c744966dd3de5a05246cf098601",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "4fe25e12eb9f4c744966dd3de5a05246cf098601",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
         "lastModified": 1796090349,
         "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
         "owner": "nixos",
@@ -454,6 +489,7 @@
     },
     "root": {
       "inputs": {
+        "asterisk-jio": "asterisk-jio",
         "darwin": "darwin",
         "deploy-rs": "deploy-rs",
         "disko": "disko",
@@ -463,7 +499,7 @@
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",
         "nixos-generators": "nixos-generators",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "snowfall-lib": "snowfall-lib",
         "sops-nix": "sops-nix",
         "stylix": "stylix",

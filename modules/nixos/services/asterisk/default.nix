@@ -63,7 +63,7 @@ in
       services.asterisk = enabled // {
         package = pkgs.${namespace}.asterisk-jio;
         useTheseDefaultConfFiles = [ ];
-        extraConfig = "astdatadir => ${pkgs.asterisk}/var/lib/asterisk";
+        extraConfig = "astdatadir => ${pkgs.${namespace}.asterisk-jio}/var/lib/asterisk";
       };
 
       networking.firewall.rejectPackets = true;
