@@ -35,6 +35,7 @@ in
         listenAddress = ":${toString cfg.networking.endpoints.web.port}";
         extraOptions = [
           "-enableTCP6"
+          "-loggerLevel=WARN"
           "-retentionPeriod=1y"
           "-retention.maxDiskSpaceUsageBytes=18GiB"
         ];

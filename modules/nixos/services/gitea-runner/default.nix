@@ -100,7 +100,7 @@ in
           ];
 
           settings = {
-            log.level = "info";
+            log.level = "warn";
 
             runner = {
               file = ".runner";

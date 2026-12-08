@@ -36,6 +36,7 @@ in
         retentionPeriod = "1y";
         extraOptions = [
           "-enableTCP6"
+          "-loggerLevel=WARN"
           "-usePromCompatibleNaming"
         ];
       };

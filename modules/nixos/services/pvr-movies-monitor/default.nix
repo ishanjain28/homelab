@@ -39,7 +39,7 @@ in
     environment = {
       HOST = "[::]";
       PORT = toString cfg.networking.endpoints.app.port;
-      RUST_LOG = "info";
+      RUST_LOG = "warn";
       TOKIO_WORKER_THREADS = "2";
     };
     serviceConfig = {

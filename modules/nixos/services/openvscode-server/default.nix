@@ -93,6 +93,7 @@ in
         "--port=${toString cfg.networking.endpoints.web.port}"
         "--connection-token-file=${connectionTokenPath}"
         "--telemetry-level=off"
+        "--log=warn"
         "--user-data-dir=${stateDir}/user-data"
         "--server-data-dir=${stateDir}/server-data"
         "--extensions-dir=${stateDir}/extensions"

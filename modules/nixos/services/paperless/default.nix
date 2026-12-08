@@ -45,6 +45,8 @@ in
     };
 
     containerConfig = {
+      services.redis.servers.paperless.logLevel = "warning";
+
       services.paperless = enabled // {
         user = cfg.runtimeUser.name;
         address = "::";
