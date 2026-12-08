@@ -43,6 +43,7 @@ let
     nixfmt
     openssh
     pkg-config
+    python3
     ripgrep
     rsync
     rust-analyzer
@@ -95,7 +96,7 @@ in
         "--user-data-dir=${stateDir}/user-data"
         "--server-data-dir=${stateDir}/server-data"
         "--extensions-dir=${stateDir}/extensions"
-        "${stateDir}/workspace"
+        "/projects"
       ];
 
       secrets.connection-token = {
@@ -136,6 +137,7 @@ in
         systemd.services.openvscode-server.path = shellPackages;
 
         environment.systemPackages = shellPackages;
+        systemd.tmpfiles.rules = [ "L+ /projects - - - - ${stateDir}/repos" ];
 
         nix = {
           enable = mkForce true;

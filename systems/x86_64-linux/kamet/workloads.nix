@@ -122,14 +122,17 @@
         ssdp.from = [
           "@all_lan"
           "@link-local"
+          "@vpn"
         ];
         wsd.from = [
           "@all_lan"
           "@link-local"
+          "@vpn"
         ];
         mdns.from = [
           "@all_lan"
           "@link-local"
+          "@vpn"
         ];
       };
     };
