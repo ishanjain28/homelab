@@ -22,10 +22,16 @@ in
       };
       sip-tcp.port = 5060;
       sip-tls.port = 5061;
+      metrics.port = 8088;
     };
     monitor = enabled // {
-      endpoint = "sip-tcp";
-      protocol = "tcp";
+      endpoint = "metrics";
+      protocol = "http";
+      path = "/metrics";
+      conditions = [
+        "[STATUS] == 200"
+        ''[BODY] == pat(*asterisk_pjsip_outbound_registration_status{eid=*,username=*,domain=*,channel_type="PJSIP"} 1*)''
+      ];
     };
   };
 
@@ -64,7 +70,24 @@ in
         package = pkgs.${namespace}.asterisk-jio;
         useTheseDefaultConfFiles = [ ];
         extraConfig = "astdatadir => ${pkgs.${namespace}.asterisk-jio}/var/lib/asterisk";
+        confFiles = {
+          "http.conf" = ''
+            [general]
+            enabled = yes
+            bindaddr = ::
+            bindport = ${toString cfg.networking.endpoints.metrics.port}
+          '';
+          "prometheus.conf" = ''
+            [general]
+            enabled = yes
+            core_metrics_enabled = no
+            uri = metrics
+          '';
+        };
       };
+
+      systemd.services.asterisk.serviceConfig.ExecStop =
+        "${pkgs.${namespace}.asterisk-jio}/bin/asterisk -C /etc/asterisk/asterisk.conf -rx 'core stop gracefully'";
 
       networking.firewall.rejectPackets = true;
 

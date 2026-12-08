@@ -568,9 +568,19 @@
     networking = {
       vlans = [ 140 ];
       endpoints = {
-        sip-tcp.from = [ "@vlan140" ];
-        sip-udp.from = [ "@vlan140" ];
-        sip-tls.from = [ "@vlan140" ];
+        sip-tcp.from = [
+          "@vlan140"
+          "@vpn"
+        ];
+        sip-udp.from = [
+          "@vlan140"
+          "@vpn"
+        ];
+        sip-tls.from = [
+          "@vlan140"
+          "@vpn"
+        ];
+        metrics.from = [ "@vlan140" ];
       };
     };
     runtimeId = 30362;
