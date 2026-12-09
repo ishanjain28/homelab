@@ -21,7 +21,6 @@ in
         transport = "udp";
       };
       sip-tcp.port = 5060;
-      sip-tls.port = 5061;
       metrics.port = 8088;
     };
     monitor = enabled // {
@@ -42,7 +41,6 @@ in
         [
           "cdr"
           "cdr_custom"
-          "dnsmgr"
           "extensions"
           "indications"
           "logger"
@@ -77,6 +75,15 @@ in
             bindaddr = ::
             bindport = ${toString cfg.networking.endpoints.metrics.port}
           '';
+          "confbridge.conf" = ''
+            [general]
+
+            [default_bridge]
+            type = bridge
+
+            [default_user]
+            type = user
+          '';
           "prometheus.conf" = ''
             [general]
             enabled = yes
@@ -92,10 +99,6 @@ in
       networking.firewall.rejectPackets = true;
 
       networking.firewall.allowedUDPPortRanges = [
-        {
-          from = 10000;
-          to = 20000;
-        }
         {
           # Keep this in sync with rtp.conf in secrets/asterisk.yaml.
           from = 52000;

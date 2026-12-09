@@ -576,10 +576,6 @@
           "@vlan140"
           "@vpn"
         ];
-        sip-tls.from = [
-          "@vlan140"
-          "@vpn"
-        ];
         metrics.from = [ "@vlan140" ];
       };
     };
