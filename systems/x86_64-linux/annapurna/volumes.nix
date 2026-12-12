@@ -65,6 +65,17 @@
     ];
   };
 
+  bazarr-4k = {
+    uuid = "4fb861ca-f652-447a-a1d9-e451df1f2387";
+    mountPath = "/var/lib/bazarr";
+    size = "1G";
+    backup.groups = [
+      "six-hourly"
+      "daily"
+      "weekly"
+    ];
+  };
+
   jellyfin = {
     uuid = "95408258-29ea-4970-b0fb-d0e610eef08c";
     size = "90G";

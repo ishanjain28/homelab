@@ -11,6 +11,7 @@
         "atuin"
         "authelia"
         "bazarr"
+        "bazarr-4k"
         "garmin-sync"
         "gitea"
         "grafana"
@@ -250,6 +251,7 @@
       endpoints.web.from = [
         "caddy"
         "prowlarr"
+        "bazarr-4k"
         "unpackerr"
         "seerr"
       ];
@@ -271,6 +273,7 @@
       endpoints.web.from = [
         "caddy"
         "prowlarr"
+        "bazarr-4k"
         "unpackerr"
         "seerr"
       ];
@@ -294,6 +297,23 @@
     runtimeId = 30356;
     volumes = [ "bazarr" ];
     shares = [ "wd-4tb" ];
+  };
+
+  bazarr-4k = enabled // {
+    database = {
+      instance = "postgresql-home-primary";
+      name = "bazarr4k";
+    };
+    networking = {
+      vlans = [ 50 ];
+      endpoints.web.from = [ "caddy" ];
+    };
+    runtimeId = 30368;
+    volumes = [ "bazarr-4k" ];
+    shares = [
+      "wd-4tb"
+      "media"
+    ];
   };
 
   lidarr = enabled // {
