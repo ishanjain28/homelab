@@ -95,7 +95,10 @@
       vlans = [ 70 ];
       internet = false;
       endpoints = {
-        ipp.from = [ "@all_lan" ];
+        ipp.from = [
+          "@all_lan"
+          "@vpn"
+        ];
         sane.from = [ "@all_lan" ];
         mdns.from = [
           "@all_lan"
