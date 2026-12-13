@@ -10,6 +10,7 @@ with lib.${namespace};
 let
   srv = config.${namespace}.services;
   cfg = srv.grafana;
+  site = config.${namespace}.hardware.networking.domain;
   grafanaConfigPath = "/run/container-secrets/grafana.ini";
   ldapConfigPath = "/run/container-secrets/ldap.toml";
   alertingEnvPath = "/run/container-secrets/grafana-alerting.env";
@@ -21,14 +22,14 @@ let
         uid = "victorialogs";
         type = "victoriametrics-logs-datasource";
         access = "proxy";
-        url = "http://[${mkIpv6Address "victorialogs" 50}]:9428";
+        url = "http://victorialogs.${site}:9428";
       }
       {
         name = "homelab-victoriametrics";
         uid = "efyik59h6cbnkc";
         type = "victoriametrics-metrics-datasource";
         access = "proxy";
-        url = "http://[${mkIpv6Address "victoriametrics" 50}]:8428";
+        url = "http://victoriametrics.${site}:8428";
       }
       {
         name = "ASN names";

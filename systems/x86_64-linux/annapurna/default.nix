@@ -68,6 +68,10 @@ in
         hostPath = "/main/homelab-backups";
         gid = 30402;
       };
+      asterisk-data = {
+        hostPath = "/main/asterisk-data";
+        gid = 30403;
+      };
     };
 
     hardware.vfio = enabled // {

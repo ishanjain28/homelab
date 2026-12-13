@@ -9,6 +9,7 @@ with lib.${namespace};
 let
   srv = config.${namespace}.services;
   cfg = srv.victoriametrics;
+  site = config.${namespace}.hardware.networking.domain;
 in
 {
   options.${namespace}.services.victoriametrics = mkServiceOptions {
@@ -34,6 +35,11 @@ in
       services.victoriametrics = enabled // {
         listenAddress = ":${toString cfg.networking.endpoints.web.port}";
         retentionPeriod = "1y";
+        prometheusConfig.scrape_configs = optional srv.asterisk.enable {
+          job_name = "asterisk";
+          metrics_path = "/metrics";
+          static_configs = [ { targets = [ "asterisk.${site}:${toString srv.asterisk.networking.endpoints.metrics.port}" ]; } ];
+        };
         extraOptions = [
           "-enableTCP6"
           "-loggerLevel=WARN"

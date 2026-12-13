@@ -10,6 +10,15 @@ with lib.${namespace};
 let
   srv = config.${namespace}.services;
   cfg = srv.asterisk;
+  voice = "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/lessac/medium/en_US-lessac-medium.onnx";
+  model = pkgs.fetchurl {
+    url = voice;
+    hash = "sha256-Xv4J5pkCGHgnr2RuGm6dJp3udp+Yd9F7FrG0buqvAZ8=";
+  };
+  modelConfig = pkgs.fetchurl {
+    url = "${voice}.json";
+    hash = "sha256-7+GcQXvtBV8taZCCSMa6ZQ+hNbyGiw5quz2hgdq2kKA=";
+  };
 in
 {
   options.${namespace}.services.asterisk = mkServiceOptions {
@@ -48,6 +57,7 @@ in
           "musiconhold"
           "pjsip"
           "pjsip_jio"
+          "prompts"
           "rtp"
         ]
         (name: {
@@ -91,6 +101,32 @@ in
             uri = metrics
           '';
         };
+      };
+
+      systemd.services.asterisk-prompts = {
+        wantedBy = [ "asterisk.service" ];
+        before = [ "asterisk.service" ];
+        path = [
+          pkgs.piper-tts
+          pkgs.sox
+        ];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          StateDirectory = "asterisk-prompts";
+          PrivateTmp = true;
+        };
+        script = ''
+          cd /tmp
+          ln -sf ${model} voice.onnx
+          ln -sf ${modelConfig} voice.onnx.json
+          rm -f /var/lib/asterisk-prompts/*.wav
+          while IFS='=' read -r name text; do
+            [ -n "$name" ] || continue
+            echo "$text" | piper --model voice.onnx --output_file tmp.wav
+            sox tmp.wav -r 8000 -c 1 -b 16 /var/lib/asterisk-prompts/$name.wav
+          done < /etc/asterisk/prompts.conf
+        '';
       };
 
       systemd.services.asterisk.serviceConfig.ExecStop =

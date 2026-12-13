@@ -489,6 +489,7 @@
         smb.from = [
           "@lan"
           "@trusted"
+          "@vpn"
         ];
         wsdd-discovery.from = [
           "@all_lan"
@@ -510,6 +511,7 @@
       "wd-4tb"
       "shared"
       "emeraldbackups"
+      "asterisk-data"
     ];
   };
 
@@ -586,7 +588,10 @@
 
   asterisk = enabled // {
     networking = {
-      vlans = [ 140 ];
+      vlans = [
+        140
+        50
+      ];
       endpoints = {
         sip-tcp.from = [
           "@vlan140"
@@ -598,11 +603,15 @@
           "@vpn"
           "@jio"
         ];
-        metrics.from = [ "@vlan140" ];
+        metrics.from = [
+          "@vlan140"
+          "victoriametrics"
+          "victorialogs"
+        ];
       };
     };
     runtimeId = 30362;
-    logging = disabled;
+    shares = [ "asterisk-data" ];
   };
 
   lldap = enabled // {
