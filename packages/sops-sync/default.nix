@@ -67,6 +67,7 @@ let
       # special attention required for postgresql conf files since they are partially encrypted.
       # unencrypted portion is read by the bootstrapping/configuration SQL in postgresql module.
       (rule "^secrets/postgresql/" [ ] // { encrypted_regex = "^(users)$"; })
+      (rule "^secrets/misc/" (attrNames self.nixosConfigurations ++ [ "ishan@work-macbook" ]))
       (rule ".*" [ ])
     ];
   };
