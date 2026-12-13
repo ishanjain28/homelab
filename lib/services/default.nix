@@ -235,58 +235,38 @@ let
     in
     nameValuePair instance (builtins.fromJSON (builtins.readFile (repoFile (postgresqlSecretsFile instance)))).${instance}
   ) (builtins.readDir (repoFile "secrets/postgresql"));
-  databaseReadyUnit = "database-ready.service";
 
   # Readiness gate and watchdog for a container that consumes a PostgreSQL database.
   genDatabaseClientConfig =
-    service:
+    service: units:
     { pkgs, ... }:
     let
       inherit (service) database;
       host = postgresqlInstances.${database.instance}.address;
-      failureThreshold = 10;
-      checkInterval = 30;
       check = "${pkgs.postgresql_18}/bin/pg_isready -q -h ${host} -p 5432 -d postgres -U ishan -t 5";
+      unitList = concatMapStringsSep " " (unit: "${unit}.service") units;
     in
     {
-      systemd.timers.database-ready = {
-        wantedBy = [ "timers.target" ];
-        timerConfig.OnActiveSec = 0;
-      };
-
       systemd.services.database-ready = {
         description = "Wait for ${database.name} on ${database.instance}";
+        wantedBy = [ "multi-user.target" ];
         after = [ "network-online.target" ];
         wants = [ "network-online.target" ];
         serviceConfig = {
-          Type = "notify";
-          NotifyAccess = "all";
-          TimeoutStartSec = "infinity";
           Restart = "always";
           RestartSec = "5s";
         };
         script = ''
-          until ${check}; do
-            sleep 2
-          done
-          systemd-notify --ready
+          until ${check}; do sleep 2; done
+          systemctl start --no-block ${unitList}
 
           failures=0
-          while true; do
-            sleep ${toString checkInterval}
-            if ${check}; then
-              if [ "$failures" -gt 0 ]; then
-                echo "${database.instance} reachable again after $failures failed checks"
-              fi
-              failures=0
-              continue
-            fi
-            failures=$(( failures + 1 ))
-            if [ "$failures" -ge ${toString failureThreshold} ]; then
-              echo "${database.instance} unreachable for $failures consecutive checks, restarting dependent units"
-              systemctl --no-block restart ${databaseReadyUnit}
-            fi
+          while [ "$failures" -lt 10 ]; do
+            sleep 30
+            if ${check}; then failures=0; else failures=$(( failures + 1 )); fi
           done
+          echo "${database.instance} unreachable for 10 consecutive checks, stopping ${unitList}"
+          systemctl stop ${unitList}
         '';
       };
     };
@@ -309,15 +289,9 @@ let
       inherit (service.networking) vlans hostNetwork mode;
       mkSecretName = secretName: "${name}-${secretName}";
       databaseEnabled = service.database != null;
-      databaseUnitConfig =
-        genAttrs databaseUnits (_unit: {
-          wantedBy = mkForce [ ];
-          after = [ databaseReadyUnit ];
-          requires = [ databaseReadyUnit ];
-        })
-        // {
-          database-ready.wants = map (unit: "${unit}.service") databaseUnits;
-        };
+      databaseUnitConfig = genAttrs databaseUnits (_unit: {
+        wantedBy = mkForce [ ];
+      });
       inherit (service) certificates;
     in
     mkMerge [
@@ -408,8 +382,8 @@ let
               group = mkForce runtimeUser.group;
             };
           }
-          (mkIf databaseEnabled (mkMerge [
-            (genDatabaseClientConfig service)
+          (mkIf (databaseEnabled && databaseUnits != [ ]) (mkMerge [
+            (genDatabaseClientConfig service databaseUnits)
             { systemd.services = databaseUnitConfig; }
           ]))
           {
