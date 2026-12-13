@@ -108,6 +108,7 @@
     };
     runtimeId = 30347;
     volumes = [ "cups" ];
+    certificates = [ "home" ];
   };
 
   netflector = enabled // {

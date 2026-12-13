@@ -10,6 +10,8 @@ with lib.${namespace};
 let
   srv = config.${namespace}.services;
   cfg = srv.cups;
+  keychain = "cups/acme";
+  certificate = "/run/certs/${head cfg.certificates}";
   printerDriver = pkgs.epson-escpr.overrideAttrs (old: {
     postInstall = (old.postInstall or "") + ''
       ppd="$out/share/cups/model/epson-inkjet-printer-escpr/Epson-M205_Series-epson-escpr-en.ppd"
@@ -102,6 +104,8 @@ in
         extraFilesConf = ''
           CacheDir /var/lib/cups/cache
           RequestRoot /var/lib/cups/spool
+          ServerKeychain /etc/${keychain}
+          CreateSelfSignedCerts no
         '';
       };
 
@@ -124,6 +128,11 @@ in
             };
           }
         ];
+      };
+
+      environment.etc = {
+        "${keychain}/cups.crt".source = "${certificate}/fullchain.pem";
+        "${keychain}/cups.key".source = "${certificate}/key.pem";
       };
 
       hardware.sane.extraBackends = [ pkgs.sane-airscan ];
