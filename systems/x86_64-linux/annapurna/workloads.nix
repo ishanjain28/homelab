@@ -591,10 +591,12 @@
         sip-tcp.from = [
           "@vlan140"
           "@vpn"
+          "@jio"
         ];
         sip-udp.from = [
           "@vlan140"
           "@vpn"
+          "@jio"
         ];
         metrics.from = [ "@vlan140" ];
       };

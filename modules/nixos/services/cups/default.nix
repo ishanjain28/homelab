@@ -10,7 +10,7 @@ with lib.${namespace};
 let
   srv = config.${namespace}.services;
   cfg = srv.cups;
-  keychain = "cups/acme";
+  keychain = "cups-keychain";
   certificate = "/run/certs/${head cfg.certificates}";
   printerDriver = pkgs.epson-escpr.overrideAttrs (old: {
     postInstall = (old.postInstall or "") + ''
