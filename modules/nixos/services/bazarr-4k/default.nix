@@ -25,6 +25,7 @@ in
 
   config = mkIf cfg.enable (mkServiceContainer {
     service = cfg;
+    databaseUnits = [ "bazarr" ];
     serviceProfiles.bazarr = "default";
     secrets.config = {
       file = "secrets/bazarr-4k.yml";
