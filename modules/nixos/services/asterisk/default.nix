@@ -49,7 +49,6 @@ in
       genAttrs
         [
           "cdr"
-          "cdr_custom"
           "extensions"
           "indications"
           "logger"
