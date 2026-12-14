@@ -8,8 +8,8 @@ let
   src = pkgs.fetchFromGitHub {
     owner = "ishanjain28";
     repo = "jellyseerr";
-    rev = "762b2dd83d2ba644287e72f2dcea9fbba8d2fc07";
-    hash = "sha256-KKR5+z34M5rrybNvWqBBsg+iEx+6EdQeQ1PMa+cIk88=";
+    rev = "d5ec5ed15044e52f83c5c5337563d32a07003ed7";
+    hash = "sha256-ZWF/y1J487pLZxeJ+4jWWWJ5294QhbliCB5dQ4M37bM=";
   };
 in
 pkgs.stdenv.mkDerivation {
@@ -19,7 +19,7 @@ pkgs.stdenv.mkDerivation {
     inherit pname version src;
     inherit pnpm;
     fetcherVersion = 3;
-    hash = "sha256-NiptqZ+r8JsH47sapaKPo3D3DojCn6j0g/OXkhmjNuU=";
+    hash = "sha256-t4HoEFBWXEITNWo2KSYC8OU9VUxY3vg398mjzlHP/f8=";
   };
 
   nativeBuildInputs = [

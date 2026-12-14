@@ -1,6 +1,6 @@
 { lib, pkgs, ... }:
 let
-  rev = "40b264a103a03c0298b51d43a44db3286cad4d5d";
+  rev = "9a309eb2966da2659ea581470470b6396a114859";
 
   pcre = pkgs.stdenv.mkDerivation (finalAttrs: {
     pname = "pcre";
@@ -27,12 +27,12 @@ let
 in
 pkgs.buildNimPackage (finalAttrs: {
   pname = "nitter";
-  version = "0-unstable-2026-11-23";
+  version = "0-unstable-2026-12-12";
 
   src = pkgs.fetchgit {
     url = "https://codeberg.org/shitter/shitter.git";
     inherit rev;
-    hash = "sha256-1qK1ibZfmGk/ORC6hck9+ndRL6ThFhVtl1/oFyaj1FI=";
+    hash = "sha256-yr7KGAR4gdhHGxjLK2HQa5Kr0lk8ekwTHP/bRWyoU+E=";
   };
 
   lockFile = ./lock.json;

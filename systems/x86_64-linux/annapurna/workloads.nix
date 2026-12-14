@@ -53,7 +53,7 @@
       host all ishan 2a0a:6040:4004:10::/64 scram-sha-256
     '';
     settings = {
-      max_connections = 100;
+      max_connections = 200;
       shared_buffers = "1GB";
       effective_cache_size = "3GB";
       work_mem = "8MB";

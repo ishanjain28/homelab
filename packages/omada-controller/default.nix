@@ -1,6 +1,6 @@
 { pkgs, ... }:
 let
-  version = "6.3.0.45";
+  version = "6.3.0.112";
   openssl11 = pkgs.stdenvNoCC.mkDerivation {
     pname = "openssl-runtime";
     version = "1.1.1w-debian11";
@@ -78,8 +78,8 @@ pkgs.stdenvNoCC.mkDerivation {
   inherit version;
 
   src = pkgs.fetchurl {
-    url = "https://static.tp-link.com/upload/software/2026/202609/20260904/Omada_Network_Application_v${version}_linux_x64_20260903171900.tar.gz";
-    hash = "sha256-2t9+GH+ishiSo/Jkda4VNg9B1k9XinDwgB0q4Z2p62o=";
+    url = "https://static.tp-link.com/upload/software/2026/202611/20261125/Omada_Network_Application_v${version}_linux_x64_20261111091118.tar.gz";
+    hash = "sha256-OdaZL4Rq7zrV9oQrocrEXQcvsmErAOHoItoNi+YGpWw=";
   };
 
   sourceRoot = "Omada_Network_Application_v${version}_linux_x64";
