@@ -11,7 +11,7 @@ let
     inherit src version;
     patches = [ ./login-background.patch ];
     postPatch = old.postPatch + ''
-      install -m 0444 -t src/assets/images ${../../assets/authelia}/*.webp
+      install -m 0444 -t src/assets/images ${../../assets/authelia}/*
     '';
     pnpmDeps = prev.fetchPnpmDeps {
       inherit (old) pname sourceRoot;

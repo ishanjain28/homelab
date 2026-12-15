@@ -1,21 +1,42 @@
+--- a/src/index.css
++++ b/src/index.css
+@@ -47,6 +47,17 @@
+ 
+ @theme {
+     --animate-scale-loader: scale-loader 0.6667s infinite cubic-bezier(0.2, 0.68, 0.18, 1.08);
++    --animate-login-background: login-background 20s ease-in-out infinite alternate;
++
++    @keyframes login-background {
++        from {
++            transform: scale(1);
++        }
++
++        to {
++            transform: scale(1.1);
++        }
++    }
+ 
+     @keyframes scale-loader {
+         0%,
 --- a/src/layouts/LoginLayout.tsx
 +++ b/src/layouts/LoginLayout.tsx
-@@ -19,6 +19,14 @@
+@@ -19,6 +19,15 @@
  import { getLocaleInformation } from "@services/LocaleInformation";
  import { getLogoOverride } from "@utils/Configuration";
  
-+import background1 from "../assets/images/login-background-1.webp";
-+import background2 from "../assets/images/login-background-2.webp";
-+import background3 from "../assets/images/login-background-3.webp";
-+import background4 from "../assets/images/login-background-4.webp";
-+
-+const backgrounds = [background1, background2, background3, background4];
-+const background = backgrounds[Math.floor(Math.random() * backgrounds.length)];
++const backgroundFiles = import.meta.glob<string>("../assets/images/login-background-*", {
++    eager: true,
++    import: "default",
++    query: "?url",
++});
++const backgroundCount = Object.keys(backgroundFiles).filter((path) => /-\d+\.jxl$/.test(path)).length;
++const backgroundIndex = 1 + Math.floor(Math.random() * backgroundCount);
++const backgroundImage = (name: string) => backgroundFiles[`../assets/images/${name}`];
 +
  const maxWidthMap: Record<string, string> = {
      lg: "max-w-4xl",
      md: "max-w-2xl",
-@@ -84,7 +92,7 @@
+@@ -84,7 +93,7 @@
      const containerMaxWidth = props.maxWidth === false ? "" : (maxWidthMap[props.maxWidth ?? "xs"] ?? "max-w-xs");
  
      return (
@@ -24,12 +45,47 @@
              <AppBarLoginPortal
                  userInfo={props.userInfo}
                  onLocaleChange={handleChangeLanguage}
-@@ -119,6 +127,9 @@
+@@ -92,7 +101,12 @@
+                 localeCurrent={locale}
+             />
+             <div id={props.id} className="flex min-h-[90vh] items-center justify-center text-center">
+-                <div className={cn("mx-auto w-full px-8", containerMaxWidth)}>
++                <div
++                    className={cn(
++                        "mx-auto w-full px-8 sm:max-lg:w-[calc(100%-2rem)] sm:max-lg:rounded-3xl sm:max-lg:bg-background/80 sm:max-lg:py-6 sm:max-lg:shadow-xl sm:max-lg:backdrop-blur-md",
++                        containerMaxWidth,
++                    )}
++                >
+                     <div className="flex flex-col items-stretch">
+                         <div className="w-full p-2">{logo}</div>
+                         {props.title ? (
+@@ -119,6 +133,30 @@
                  </div>
                  <PrivacyPolicyDrawer />
              </div>
-+            <div className="relative m-6 hidden overflow-hidden rounded-[40px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block">
-+                <img src={background} alt="" className="absolute inset-0 h-full w-full object-cover" />
++            <div className="fixed inset-0 -z-10 overflow-hidden max-sm:hidden lg:sticky lg:inset-auto lg:top-6 lg:z-auto lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:m-6 lg:h-[calc(100dvh-3rem)] lg:self-start lg:rounded-[40px]">
++                <picture>
++                    <source
++                        media="(min-width: 1024px)"
++                        srcSet={backgroundImage(`login-background-${backgroundIndex}.jxl`)}
++                        type="image/jxl"
++                    />
++                    <source
++                        srcSet={backgroundImage(`login-background-${backgroundIndex}-small.jxl`)}
++                        type="image/jxl"
++                    />
++                    <source
++                        media="(max-width: 1023.98px)"
++                        srcSet={backgroundImage("login-background-1-small.webp")}
++                        type="image/webp"
++                    />
++                    <img
++                        src={backgroundImage("login-background-1.webp")}
++                        alt=""
++                        loading="lazy"
++                        className="absolute inset-0 h-full w-full object-cover lg:motion-safe:animate-login-background lg:motion-safe:will-change-transform"
++                    />
++                </picture>
 +            </div>
          </div>
      );
