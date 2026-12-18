@@ -36,6 +36,12 @@ in
 
     systemd.targets.multi-user = enabled;
 
+    systemd.services.weekly-reboot = {
+      startAt = "Wed *-*-* 04:00:00";
+      serviceConfig.Type = "oneshot";
+      script = "systemctl reboot";
+    };
+
     containers = mapAttrs (_name: _service: { config.nixpkgs.pkgs = pkgs; }) (
       filterAttrs (_name: service: service.enable) config.system.homelab.registry.services
     );

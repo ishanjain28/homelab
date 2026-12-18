@@ -48,6 +48,13 @@ in
             default-sort-by = "name";
           };
 
+          maintenance = {
+            start = "04:00";
+            duration = "15m";
+            timezone = timeZone;
+            every = [ "Wednesday" ];
+          };
+
           storage = {
             type = "postgres";
             caching = true;
