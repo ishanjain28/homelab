@@ -28,7 +28,7 @@ Every host also runs ssh, tailscale and chrony.
 You can technically use nixos iso but I prefer generating a minimal ISO which has all the tools I need with my SSH key configured and overall designed to be remotely bootstrappable.
 
 ```console
-nix build .#install-isoConfigurations.minimal
+nix build .#isoImages.x86_64-linux.minimal
 ```
 
 ### Configuring nodes from Minimal Nix ISO
@@ -161,7 +161,7 @@ home-manager switch --flake .#<user>@<home> -b backup
 ## Features
 
 **Deployment**
-* One flake (snowfall-lib) for every host, home and package; deploy-rs with magic rollback. Rolls back if the SSH connection to machine breaks after deployment.
+* One flake (lib/autoload) for every host, home and package; deploy-rs with magic rollback. Rolls back if the SSH connection to machine breaks after deployment.
 * Bootstrap ISO and disko disk layouts for installing new machines.
 * systemd-boot boot assessment: a new generation is only blessed once SSH comes up, otherwise the host reboots into the previous one. Optional Secure Boot through lanzaboote but not enabled for now.
 * Remote rescue baseline: hardware watchdog, reboot on panic or failed boot, Tailscale is always on.

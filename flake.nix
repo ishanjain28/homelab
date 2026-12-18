@@ -6,28 +6,12 @@
 
     asterisk-jio.url = "github:yash-garg/asterisk-jio/v0.2.0";
 
-    nixos-generators = {
-      url = "github:nix-community/nixos-generators";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     flake-compat = {
       url = "github:nix-community/flake-compat";
       flake = false;
     };
 
     flake-utils.url = "github:numtide/flake-utils";
-
-    flake-utils-plus = {
-      url = "github:gytis-ivaskevicius/flake-utils-plus/a00f6f51907b5c74d2fde086b10b19d446d15717";
-      inputs.flake-utils.follows = "flake-utils";
-    };
-
-    snowfall-lib = {
-      url = "github:snowfallorg/lib/main";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils-plus.follows = "flake-utils-plus";
-    };
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -75,27 +59,48 @@
   outputs =
     inputs@{ self, ... }:
     let
-      lib = inputs.snowfall-lib.mkLib {
-        inherit inputs;
-        src = ./.;
-        snowfall = {
-          namespace = "homelab";
-          meta = {
-            name = "ishan-nix-configs";
-            title = "Ishan's Nix configuration";
-          };
-        };
-      };
-      treefmtModule = inputs.treefmt-nix.lib.evalModule;
+      namespace = "homelab";
       supportedSystems = [
         "x86_64-linux"
         "aarch64-linux"
         "aarch64-darwin"
       ];
+      autoload = import ./lib/autoload/outputs.nix {
+        inherit inputs namespace supportedSystems;
+        nixpkgsConfig.allowUnfreePredicate =
+          package:
+          builtins.elem (inputs.nixpkgs.lib.getName package) [
+            "cmp-calc"
+            "mongodb-ce"
+            "omada-controller"
+            "ookla-speedtest"
+            "timescaledb"
+            "windmill"
+          ];
+        nixosModules = with inputs; [
+          disko.nixosModules.disko
+          lanzaboote.nixosModules.lanzaboote
+          sops-nix.nixosModules.sops
+        ];
+        homeModules = with inputs; [
+          sops-nix.homeManagerModules.sops
+          stylix.homeModules.stylix
+        ];
+      };
+      inherit (autoload) lib;
+      inherit (lib.${namespace})
+        mkDeploy
+        mkFleetRegistry
+        shellAliases
+        editorVariables
+        ipv6Vlans
+        mkIpv6Address
+        ;
+      treefmtModule = inputs.treefmt-nix.lib.evalModule;
       hostRegistries = builtins.mapAttrs (
         _hostName: machine: machine.config.system.homelab.registry
       ) self.nixosConfigurations;
-      fleetRegistry = lib.mkFleetRegistry hostRegistries;
+      fleetRegistry = mkFleetRegistry hostRegistries;
       configCommand =
         pkgs:
         pkgs.writeShellApplication {
@@ -118,17 +123,13 @@
             nix eval --raw "''${HOMELAB_FLAKE:-.}#firewall.''${1:?usage: firewall <host>}"
           '';
         };
-      inherit ((import ./lib/module/default.nix { lib = inputs.nixpkgs.lib; })) shellAliases editorVariables;
-      inherit (import ./lib/networking/default.nix { lib = inputs.nixpkgs.lib; }) ipv6Vlans mkIpv6Address;
-      shellAliasHook = inputs.nixpkgs.lib.concatStringsSep "\n" (
-        inputs.nixpkgs.lib.mapAttrsToList (
-          name: command: "alias ${name}=${inputs.nixpkgs.lib.escapeShellArg command}"
-        ) shellAliases
+      shellAliasHook = lib.concatStringsSep "\n" (
+        lib.mapAttrsToList (name: command: "alias ${name}=${lib.escapeShellArg command}") shellAliases
       );
       mkDevShell =
         system:
         let
-          pkgs = import inputs.nixpkgs { inherit system; };
+          pkgs = autoload.pkgsBySystem.${system};
         in
         pkgs.mkShell {
           packages = [
@@ -161,57 +162,29 @@
           '';
         };
     in
-    lib.mkFlake {
-      inherit inputs;
-      src = ./.;
-      inherit supportedSystems;
+    {
+      inherit (autoload)
+        nixosConfigurations
+        darwinConfigurations
+        isoImages
+        homeConfigurations
+        packages
+        checks
+        ;
 
-      channels-config.allowUnfreePredicate =
-        package:
-        builtins.elem (inputs.nixpkgs.lib.getName package) [
-          "cmp-calc"
-          "mongodb-ce"
-          "omada-controller"
-          "ookla-speedtest"
-          "timescaledb"
-          "windmill"
-        ];
+      deploy = mkDeploy { inherit self fleetRegistry; };
 
-      deploy = lib.mkDeploy {
-        inherit (inputs) self;
-        inherit fleetRegistry;
-      };
-
-      devShells = inputs.nixpkgs.lib.genAttrs supportedSystems (system: {
+      devShells = lib.genAttrs supportedSystems (system: {
         default = mkDevShell system;
       });
 
-      systems = with inputs; {
-        modules = {
-          nixos = [
-            disko.nixosModules.disko
-            lanzaboote.nixosModules.lanzaboote
-            sops-nix.nixosModules.sops
-          ];
-        };
-        hosts.minimal.modules = [ nixos-generators.nixosModules.all-formats ];
+      formatter = lib.mapAttrs (_system: pkgs: (treefmtModule pkgs ./treefmt.nix).config.build.wrapper) autoload.pkgsBySystem;
+
+      templates.rust = {
+        description = "devshell for Rust projects";
+        path = ./templates/rust;
       };
 
-      homes = with inputs; {
-        modules = [
-          sops-nix.homeManagerModules.sops
-          stylix.homeModules.stylix
-        ];
-      };
-
-      outputs-builder = channels: { formatter = (treefmtModule channels.nixpkgs ./treefmt.nix).config.build.wrapper; };
-
-      templates = {
-        rust.description = "devshell for Rust projects";
-      };
-    }
-    // {
-      inherit (inputs) self;
       firewall = lib.mapAttrs (
         _host: system:
         let
@@ -228,9 +201,7 @@
         gatus = self.nixosConfigurations.manaslu.config.services.gatus.configFile;
         gatus-home = self.nixosConfigurations.annapurna.config.services.gatus.configFile;
       };
-      lib = lib // {
-        homelabRegistry = fleetRegistry;
-      };
+      lib.homelabRegistry = fleetRegistry;
       dnsDirect.services =
         let
           entries =
