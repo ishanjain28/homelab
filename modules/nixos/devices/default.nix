@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   namespace,
   ...
 }:
@@ -37,7 +38,6 @@ let
       map (deviceId: "${serviceName}:${deviceId}") (filter (deviceId: !(hasAttr deviceId devices)) (serviceDeviceIds service))
     ) services
   );
-  hostGroupName = deviceId: "homelab-device-${deviceId}";
   deviceGid =
     device:
     config.ids.gids.${device.group} or (throw "Device group '${device.group}' does not have a GID reserved by NixOS.");
@@ -85,12 +85,13 @@ in
       }
     ];
 
-    users.groups = mapAttrs' (
-      deviceId: device: nameValuePair (hostGroupName deviceId) { gid = containerUidOffset + deviceGid device; }
-    ) devices;
-
     services.udev.extraRules = concatStringsSep "\n" (
-      mapAttrsToList (deviceId: device: ''${device.udevMatch}, GROUP="${hostGroupName deviceId}", MODE="0660"'') devices
+      mapAttrsToList (
+        _deviceId: device:
+        ''${device.udevMatch}, MODE="0660", RUN+="${pkgs.acl}/bin/setfacl -m g:${
+          toString (containerUidOffset + deviceGid device)
+        }:rw $devnode"''
+      ) devices
     );
 
     containers = mkMerge (mapAttrsToList mkServiceConfig services);
