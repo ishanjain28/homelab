@@ -76,9 +76,7 @@ in
         after = [ "network.target" ];
         path = [ pkgs.procps ];
         environment = {
-          APP_DIR = "${pkgs.${namespace}.browserless}/lib/node_modules/browserless-chrome";
-          CHROME_BINARY_LOCATION = "${pkgs.chromium}/bin/chromium";
-          CONNECTION_TIMEOUT = "60000";
+          TIMEOUT = "60000";
           DEBUG = "-*";
           HOST = "127.0.0.1";
           LANG = "C.UTF-8";
@@ -87,14 +85,11 @@ in
           PORT = toString browserPort;
           XDG_CACHE_HOME = "${chromiumPath}/cache";
           XDG_CONFIG_HOME = "${chromiumPath}/config";
-          WORKSPACE_DIR = "/run/browserless";
         };
         serviceConfig = getServiceProfile "browser" // {
           ExecStart = "${pkgs.${namespace}.browserless}/bin/browserless";
           Restart = "always";
           RestartSec = "10s";
-          RuntimeDirectory = "browserless";
-          RuntimeDirectoryMode = "0700";
           User = cfg.runtimeUser.name;
           Group = cfg.runtimeUser.group;
           PrivateTmp = true;

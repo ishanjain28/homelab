@@ -70,6 +70,7 @@
         nixpkgsConfig.allowUnfreePredicate =
           package:
           builtins.elem (inputs.nixpkgs.lib.getName package) [
+            "browserless"
             "cmp-calc"
             "mongodb-ce"
             "omada-controller"

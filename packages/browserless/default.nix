@@ -1,68 +1,57 @@
 { pkgs, ... }:
-let
+pkgs.buildNpmPackage rec {
   pname = "browserless";
-  version = "1.61.1";
-  nodejs = pkgs.nodejs-slim_22;
-  hosts = pkgs.writeText "browserless-hosts.json" "[]";
-in
-pkgs.buildNpmPackage {
-  inherit pname version;
-  inherit nodejs;
+  version = "2.66.0";
 
-  src = pkgs.fetchurl {
-    url = "https://github.com/browserless/browserless/archive/refs/tags/v${version}.tar.gz";
-    hash = "sha256-ZAHt3mKUd+ZG64puGWer28EibR0SVQ3qfxeVUNkKd+E=";
+  src = pkgs.fetchFromGitHub {
+    owner = "browserless";
+    repo = "browserless";
+    tag = "v${version}";
+    hash = "sha256-S0ofZ9ihXjbTnyfZmUgaQFER2zo9H80f2KuLhfPIb4M=";
   };
 
-  npmDepsHash = "sha256-SIZHvvOF/5wil+Se1laGfeOw/C5nAqexUUUTLPXq5Fo=";
-  makeCacheWritable = true;
-  npmInstallFlags = [ "--omit=optional" ];
+  npmDepsHash = "sha256-MAkZ/keDP7EFEZ8PhImKyQJiSiLuv75xdmHPwxgJWJI=";
 
   nativeBuildInputs = [
     pkgs.makeWrapper
-    pkgs.pkg-config
-    nodejs.npm
+    pkgs.jq
   ];
-  buildInputs = [ pkgs.vips ];
+
+  npmPackFlags = [ "--ignore-scripts" ];
 
   env = {
-    CHROMEDRIVER_SKIP_DOWNLOAD = "true";
     PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
     PUPPETEER_SKIP_DOWNLOAD = "true";
-    PUPPETEER_SKIP_CHROMIUM_DOWNLOAD = "true";
-    SHARP_FORCE_GLOBAL_LIBVIPS = "1";
-    npm_config_nodedir = nodejs;
+    HUSKY = "0";
   };
 
-  postPatch = ''
-    substituteInPlace package.json \
-      --replace-fail '"postinstall": "node ./scripts/postinstall.js",' ""
+  buildPhase = ''
+    runHook preBuild
+    npm run build:ts
+    npm run build:schemas
+    npm run build:openapi
+    runHook postBuild
   '';
 
   postInstall = ''
-    cp ${hosts} "$out/lib/node_modules/browserless-chrome/hosts.json"
-    cp package-lock.json "$out/lib/node_modules/browserless-chrome/package-lock.json"
+    app="$out/lib/node_modules/@browserless.io/browserless"
+    rm -r "$app"/build/routes/{chrome,edge,firefox,webkit}
+    revision=$(jq -r '.browsers[] | select(.name == "chromium") | .revision' "$app/node_modules/playwright-core/browsers.json")
+    browsers="$out/share/playwright-browsers"
+    install -d "$browsers/chromium-$revision/chrome-linux64" "$browsers/chromium_headless_shell-$revision/chrome-headless-shell-linux64"
+    ln -s ${pkgs.chromium}/bin/chromium "$browsers/chromium-$revision/chrome-linux64/chrome"
+    ln -s ${pkgs.chromium}/bin/chromium "$browsers/chromium_headless_shell-$revision/chrome-headless-shell-linux64/chrome-headless-shell"
 
-    sharpBuild="$out/lib/node_modules/browserless-chrome/node_modules/sharp/build"
-    cp "$sharpBuild/Release/sharp-linux-x64.node" "$TMPDIR/sharp-linux-x64.node"
-    rm -rf "$sharpBuild"
-    install -Dm755 "$TMPDIR/sharp-linux-x64.node" "$sharpBuild/Release/sharp-linux-x64.node"
-    rm -f "$out/lib/node_modules/browserless-chrome/node_modules/sharp/node-addon-api/nothing.target.mk"
-
-    makeWrapper ${nodejs}/bin/node "$out/bin/browserless" \
-      --chdir "$out/lib/node_modules/browserless-chrome" \
-      --add-flags "$out/lib/node_modules/browserless-chrome/build/index.js" \
-      --set CHROME_BINARY_LOCATION ${pkgs.chromium}/bin/chromium \
-      --set CHROMEDRIVER_SKIP_DOWNLOAD true \
-      --set PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD 1 \
-      --set PUPPETEER_SKIP_DOWNLOAD true \
-      --set PUPPETEER_SKIP_CHROMIUM_DOWNLOAD true
+    makeWrapper ${pkgs.nodejs}/bin/node "$out/bin/browserless" \
+      --chdir "$app" \
+      --add-flags "$app/build/index.js" \
+      --set PLAYWRIGHT_BROWSERS_PATH "$browsers"
   '';
 
   meta = {
     description = "Headless Chromium as a service";
     homepage = "https://github.com/browserless/browserless";
-    license = pkgs.lib.licenses.gpl3Only;
+    license = pkgs.lib.licenses.sspl;
     mainProgram = "browserless";
     platforms = pkgs.lib.platforms.linux;
   };

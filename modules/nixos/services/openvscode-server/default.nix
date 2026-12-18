@@ -122,7 +122,7 @@ in
         HOME = stateDir;
         SHELL = "${pkgs.fish}/bin/fish";
         RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
-        LIBCLANG_PATH = "${getLib pkgs.llvmPackages.libclang}/lib";
+        LIBCLANG_PATH = "${getLib pkgs.rustc.llvmPackages.libclang}/lib";
         BINDGEN_EXTRA_CLANG_ARGS = "-isystem ${getDev pkgs.stdenv.cc.libc}/include";
         CPATH = makeSearchPathOutput "dev" "include" devLibraries;
         LIBRARY_PATH = makeLibraryPath devLibraries;

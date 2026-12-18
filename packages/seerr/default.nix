@@ -2,7 +2,7 @@
 let
   pname = "seerr";
   version = "0.1.0";
-  nodejs = pkgs.nodejs-slim_22;
+  nodejs = pkgs.nodejs-slim;
   pnpm = pkgs.pnpm_10.override { nodejs-slim = nodejs; };
 
   src = pkgs.fetchFromGitHub {

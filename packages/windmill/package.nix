@@ -17,7 +17,7 @@
   nodejs,
   pkg-config,
   procps,
-  python312,
+  python3,
   uv,
 }:
 
@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
         lib.makeBinPath [
           bash
           nodejs
-          python312
+          python3
           procps
           coreutils
           gnumake
@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
         ]
       } \
       --prefix PATH : "$out/bin" \
-      --set PYTHON_PATH "${python312}/bin/python3" \
+      --set PYTHON_PATH "${python3}/bin/python3" \
       --set DENO_PATH "${deno}/bin/deno" \
       --set NSJAIL_PATH "${nsjail}/bin/nsjail" \
       --set FLOCK_PATH "${flock}/bin/flock" \

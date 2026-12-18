@@ -2,7 +2,6 @@
   inputs,
   lib,
   namespace,
-  pkgs,
   ...
 }:
 with lib.${namespace};
@@ -16,7 +15,6 @@ with lib.${namespace};
   systemd.services.nh-clean.serviceConfig.LogLevelMax = "warning";
 
   nix = {
-    package = pkgs.nixVersions.latest;
     registry = lib.mapAttrs (_name: flake: { inherit flake; }) (lib.filterAttrs (_name: input: input ? outputs) inputs);
     optimise.automatic = true;
 

@@ -74,7 +74,6 @@ in
       ncdu
       neovim
       netcat-openbsd
-      nix
       nix-output-monitor
       nixos-install-tools
       nmap
