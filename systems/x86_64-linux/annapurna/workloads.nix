@@ -17,6 +17,7 @@
         "grafana"
         "home-assistant"
         "huawei-sms"
+        "koito"
         "lidarr"
         "lldap"
         "mathesar"

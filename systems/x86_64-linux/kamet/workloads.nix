@@ -237,6 +237,15 @@
     volumes = [ "airtrail" ];
   };
 
+  koito = enabled // {
+    database.instance = "postgresql-home-primary";
+    networking = {
+      vlans = [ 50 ];
+      endpoints.web.from = [ "caddy" ];
+    };
+    runtimeId = 30402;
+  };
+
   home-assistant = enabled // {
     networking = {
       vlans = [

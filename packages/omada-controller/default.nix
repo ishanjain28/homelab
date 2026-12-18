@@ -6,7 +6,10 @@ let
     version = "1.1.1w-debian11";
 
     src = pkgs.fetchurl {
-      url = "https://ftp.mpi-inf.mpg.de/pub/linux/mirror/debian-snapshots/bullseye/security.debian.org/debian-security/pool/updates/main/o/openssl/libssl1.1_1.1.1w-0+deb11u8_amd64.deb";
+      urls = [
+        "https://archive.debian.org/debian-security/pool/updates/main/o/openssl/libssl1.1_1.1.1w-0+deb11u8_amd64.deb"
+        "https://snapshot.debian.org/archive/debian-security/20260615T025018Z/pool/updates/main/o/openssl/libssl1.1_1.1.1w-0+deb11u8_amd64.deb"
+      ];
       hash = "sha256-3MaKVD3my5VaVwd7ZtzbFfYdHjHgcvLGzECCw32hsA0=";
     };
 
