@@ -41,6 +41,7 @@ in
       KOITO_LISTEN_PORT = toString cfg.networking.endpoints.web.port;
       KOITO_CONFIG_DIR = "/var/lib/koito";
       KOITO_FORCE_TZ = timeZone;
+      KOITO_DEFAULT_PERIOD = "year";
     };
     serviceConfig = {
       EnvironmentFile = envPath;

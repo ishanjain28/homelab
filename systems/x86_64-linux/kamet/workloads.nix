@@ -241,7 +241,10 @@
     database.instance = "postgresql-home-primary";
     networking = {
       vlans = [ 50 ];
-      endpoints.web.from = [ "caddy" ];
+      endpoints.web.from = [
+        "caddy"
+        "jellyfin"
+      ];
     };
     runtimeId = 30402;
   };

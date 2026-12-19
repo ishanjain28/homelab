@@ -7,8 +7,8 @@ pkgs.koito.overrideAttrs (
       domain = "git.ishanjain.me";
       owner = "ishan";
       repo = "koito";
-      rev = "9ef90b50d8a8502ebc410b48d9e4a8f16127cf7b";
-      hash = "sha256-89IqGJYPHfKDCw7/OlTvFJisgVXl0QLFllwpSlafYAk=";
+      rev = "37e0d875b9b746f1081190dd1f9cdfc6a15ae5fb";
+      hash = "sha256-blp/9labQcqlN9pGN0uot2UeVcDdp2G5JzAuh/fPUH0=";
       postFetch = ''
         cd $out/client
         patch -p1 < ${
@@ -19,7 +19,7 @@ pkgs.koito.overrideAttrs (
       '';
     };
 
-    vendorHash = "sha256-deubFnPy4pmWlvBUaswLqR14dPcIvl/vFnzAGbsRUVQ=";
+    vendorHash = "sha256-DMWbslWDgR7ZuCGw9XET9XdDLbkxfwGDy0RSTElWyFs=";
 
     doCheck = false;
 
