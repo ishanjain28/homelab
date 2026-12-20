@@ -376,6 +376,7 @@
           "seerr"
           "tracearr"
           "netflector"
+          "koito"
           "@all_lan"
         ];
         ssdp.from = [

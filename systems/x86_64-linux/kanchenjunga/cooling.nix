@@ -32,11 +32,7 @@ let
   '';
 in
 {
-  boot.extraModulePackages = [
-    (kernel.it87.overrideAttrs {
-      postInstall = "mv $out/lib/modules/${kernel.kernel.modDirVersion}/{kernel/drivers/hwmon,updates}";
-    })
-  ];
+  boot.extraModulePackages = [ kernel.it87 ];
   boot.kernelModules = [ "it87" ];
   boot.extraModprobeConfig = "options it87 ignore_resource_conflict=1";
 

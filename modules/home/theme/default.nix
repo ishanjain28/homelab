@@ -22,7 +22,9 @@ in
         name = "Paper Mono";
       };
       overlays = disabled;
+      enableReleaseChecks = false;
       targets.neovim = disabled;
+      targets.river = disabled;
     };
   };
 }
