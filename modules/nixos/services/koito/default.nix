@@ -42,6 +42,8 @@ in
       KOITO_CONFIG_DIR = "/var/lib/koito";
       KOITO_FORCE_TZ = timeZone;
       KOITO_DEFAULT_PERIOD = "year";
+      KOITO_JELLYFIN_URL = "http://jellyfin:8080";
+      KOITO_JELLYFIN_USER = "ishan";
     };
     serviceConfig = {
       EnvironmentFile = envPath;
