@@ -50,12 +50,8 @@ in
 
       systemd.services.garmin-sync = {
         inherit (cfg) description;
-        after = [
-          "network-online.target"
-          "database-ready.service"
-        ];
+        after = [ "network-online.target" ];
         wants = [ "network-online.target" ];
-        requires = [ "database-ready.service" ];
         path = [
           package
           pkgs.coreutils
