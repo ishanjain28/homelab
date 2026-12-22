@@ -1,0 +1,46 @@
+
+config system
+	option ttylogin '0'
+	option log_size '64'
+	option urandom_seed '0'
+	option zonename 'Asia/Kolkata'
+	option cronloglevel '8'
+	option log_proto 'udp'
+	option conloglevel '7'
+	option timezone 'IST-5:30'
+	option hostname 'Openwrt-AP2'
+	option log_ip '10.0.99.13'
+	option log_port '514'
+
+config timeserver 'ntp'
+	list server '10.0.99.1'
+
+config led 'led_wan'
+	option name 'WAN'
+	option trigger 'switch0'
+	option port_mask '0x02'
+	option sysfs 'green:wan'
+
+config led 'led_lan1'
+	option name 'LAN1'
+	option trigger 'switch0'
+	option port_mask '0x04'
+	option sysfs 'green:lan1'
+
+config led 'led_lan2'
+	option name 'LAN2'
+	option trigger 'switch0'
+	option port_mask '0x08'
+	option sysfs 'green:lan2'
+
+config led 'led_lan3'
+	option name 'LAN3'
+	option trigger 'switch0'
+	option port_mask '0x10'
+	option sysfs 'green:lan3'
+
+config led 'led_lan4'
+	option name 'LAN4'
+	option trigger 'switch0'
+	option port_mask '0x20'
+	option sysfs 'green:lan4'

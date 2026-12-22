@@ -54,6 +54,11 @@
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    openwrt-imagebuilder = {
+      url = "github:astro/nix-openwrt-imagebuilder";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -174,6 +179,12 @@
         ;
 
       deploy = mkDeploy { inherit self fleetRegistry; };
+
+      openwrtImages = import ./infra/openwrt {
+        inherit inputs;
+        # Build host only: OpenWrt's ImageBuilder runs on x86_64 Linux. Target arch comes from each AP's profile.
+        pkgs = autoload.pkgsBySystem.x86_64-linux;
+      };
 
       devShells = lib.genAttrs supportedSystems (system: {
         default = mkDevShell system;

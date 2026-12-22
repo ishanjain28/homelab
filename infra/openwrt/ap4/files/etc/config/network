@@ -1,0 +1,81 @@
+
+config interface 'loopback'
+	option device 'lo'
+	option proto 'static'
+	option ipaddr '127.0.0.1'
+	option netmask '255.0.0.0'
+
+config globals 'globals'
+	option packet_steering '1'
+
+config device
+	option name 'br-lan'
+	option type 'bridge'
+	list ports 'wan'
+	list ports 'lan1'
+	list ports 'lan2'
+	list ports 'lan3'
+	list ports 'lan4'
+
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '99'
+	list ports 'wan:t'
+
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '10'
+	list ports 'wan:t'
+
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '20'
+	list ports 'wan:t'
+
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '30'
+	list ports 'wan:t'
+	list ports 'lan1'
+	list ports 'lan2'
+	list ports 'lan3'
+	list ports 'lan4'
+
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '40'
+	list ports 'wan:t'
+
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '60'
+	list ports 'wan:t'
+
+config interface 'vlan99'
+	option device 'br-lan.99'
+	option proto 'dhcp'
+
+config interface 'vlan99_6'
+	option device 'br-lan.99'
+	option proto 'dhcpv6'
+	option reqprefix 'no'
+
+config interface 'vlan10'
+	option device 'br-lan.10'
+	option proto 'none'
+
+config interface 'vlan20'
+	option device 'br-lan.20'
+	option proto 'none'
+
+config interface 'vlan30'
+	option device 'br-lan.30'
+	option proto 'none'
+
+config interface 'vlan40'
+	option device 'br-lan.40'
+	option proto 'none'
+
+config interface 'vlan60'
+	option device 'br-lan.60'
+	option proto 'none'

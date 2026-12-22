@@ -1,0 +1,32 @@
+
+config system
+	option ttylogin '0'
+	option log_size '64'
+	option urandom_seed '0'
+	option compat_version '1.1'
+	option conloglevel '8'
+	option cronloglevel '5'
+	option zonename 'Asia/Kolkata'
+	option log_proto 'udp'
+	option timezone 'IST-5:30'
+	option log_ip '10.0.99.13'
+	option log_port '514'
+	option hostname 'Openwrt-AP4'
+
+config timeserver 'ntp'
+	list server '10.0.99.1'
+
+config led 'led_lan'
+	option name 'LAN'
+	option sysfs 'green:lan'
+	option trigger 'netdev'
+	option mode 'link tx rx'
+	option dev 'br-lan'
+
+config led 'led_wan'
+	option name 'WAN'
+	option sysfs 'green:wan'
+	option trigger 'netdev'
+	option mode 'link tx rx'
+	option dev 'wan'
+

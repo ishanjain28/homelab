@@ -145,6 +145,8 @@ sops -e -i secrets/backups/rclone.conf
 
 Moving a service between hosts: declare it (same `runtimeId`, same volume `uuid`/`size`) on the target as `disabled`, deploy both, then on the target run `sudo volume pull <service> --from <user>@<source>`; enable it on the target, deploy, remove it from the source and `lvremove` the old LVs.
 
+OpenWrt APs: `nix build .#openwrtImages.ap2` builds an image with Wi-Fi off until `infra/openwrt/push.sh ap2` fills passwords from `secrets/openwrt/secrets.yaml` and pushes the config.
+
 
 ## Homes
 
@@ -232,6 +234,8 @@ because Microsoft did not have a PLAT implementation.
 it should call the reload command for the service rather than restarting it!
 
 * Windmill working with an email receiver. Ideally, I want to do an IMAP server just for this rather than giving it limited access to some other email account. This can be IPv6 only in my ASN and IPv6 only is fine in this context.
+
+* alloy-syslog drops TP-Link switch logs: SW1 sends RFC5424, SW2/SW3 a non-standard format and only to 514/udp. Switches log to flash meanwhile.
 
 ### remote bootstrap Notes
 

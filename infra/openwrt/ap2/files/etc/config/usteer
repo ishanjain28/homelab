@@ -1,0 +1,13 @@
+
+config usteer
+	option network 'vlan99'
+	option syslog '1'
+	option local_mode '0'
+	option ipv6 '0'
+	option debug_level '2'
+	list ssid_list 'AnuWifi'
+	list ssid_list 'PMWifi'
+	list ssid_list 'PJ'
+	list ssid_list 'SJHome'
+	list ssid_list 'Ze Guest'
+
