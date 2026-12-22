@@ -65,6 +65,7 @@ in
           environmentVariables = {
             AUTHELIA_SERVER_ADDRESS = "tcp://0.0.0.0:${toString cfg.networking.endpoints.web.port}";
             AUTHELIA_SERVER_TIMEOUTS_IDLE = "3m";
+            AUTHELIA_SERVER_TIMEOUTS_READ = "3m";
             AUTHELIA_SERVER_ASSET_PATH = "${assets}/";
           };
         };
