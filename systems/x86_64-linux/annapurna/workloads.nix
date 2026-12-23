@@ -791,6 +791,18 @@
     runtimeId = 36931;
   };
 
+  koito = enabled // {
+    database.instance = "postgresql-home-primary";
+    networking = {
+      vlans = [ 50 ];
+      endpoints.web.from = [
+        "caddy"
+        "jellyfin"
+      ];
+    };
+    runtimeId = 30402;
+  };
+
   restic-server = enabled // {
     networking = {
       vlans = [ 99 ];
