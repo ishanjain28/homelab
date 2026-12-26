@@ -1,14 +1,14 @@
 { pkgs, ... }:
 pkgs.koito.overrideAttrs (
   finalAttrs: old: {
-    version = "0.3.2-unstable-2026-12-20";
+    version = "0.3.2-unstable-2026-12-26";
 
     src = pkgs.fetchFromGitea {
       domain = "git.ishanjain.me";
       owner = "ishan";
       repo = "koito";
-      rev = "02aaf57ebaefac4fe509c85fd860bd336ff81ba8";
-      hash = "sha256-ySPmSjePwP9rltSDrSOCeXMECXC6pNmzp4P73y0aOQ8=";
+      rev = "d92c909db3b31995b1652c6d99788f5a4861d465";
+      hash = "sha256-TjlueFie4oi5JKdDiqnqM6/PBEyxaobyXEeP6AYPMIg=";
       postFetch = ''
         cd $out/client
         patch -p1 < ${
