@@ -7,8 +7,8 @@ pkgs.koito.overrideAttrs (
       domain = "git.ishanjain.me";
       owner = "ishan";
       repo = "koito";
-      rev = "d92c909db3b31995b1652c6d99788f5a4861d465";
-      hash = "sha256-TjlueFie4oi5JKdDiqnqM6/PBEyxaobyXEeP6AYPMIg=";
+      rev = "79506922c8fdf9340b069a01f7d38509db05e7b9";
+      hash = "sha256-o7ZWGEIp7EE/yZ1qrfI3/6eMLxkxYfqD5AbBxGBzwjg=";
       postFetch = ''
         cd $out/client
         patch -p1 < ${
