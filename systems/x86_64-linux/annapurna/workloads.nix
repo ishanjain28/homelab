@@ -177,7 +177,7 @@
         web-http.from = [ "@mgmt" ];
         web-https.from = [
           "@mgmt"
-          "@caddy"
+          "caddy"
         ];
       };
     };

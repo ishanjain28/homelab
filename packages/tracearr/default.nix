@@ -1,7 +1,7 @@
 { pkgs, ... }:
 let
   pname = "tracearr";
-  version = "3.3.0";
+  version = "3.5.0";
   nodejs = pkgs.nodejs-slim_26;
   pnpm = pkgs.pnpm_12.override { nodejs-slim = nodejs; };
   basemapBuild = "20260811";
@@ -19,7 +19,7 @@ let
     owner = "connorgallopo";
     repo = "Tracearr";
     rev = "v${version}";
-    hash = "sha256-pnLB55LQ/3Q67Ep59Q0Fifo9bFnLJS1muPACp19j2SI=";
+    hash = "sha256-1Gi6rhie9wkihYzDu5hvIt5eSBWH6Ih+G1NQg6iu0nE=";
   };
 in
 pkgs.stdenv.mkDerivation {
@@ -33,7 +33,7 @@ pkgs.stdenv.mkDerivation {
     inherit pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-Hs8za10oqlOrfkWa+dKlb0SPqcXBTRRLzKXK7J5aSRE=";
+    hash = "sha256-510ugkFzYABwkcE1xeOyaeMEAPito88ZGlqy92nZYqU=";
   };
 
   nativeBuildInputs = [

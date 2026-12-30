@@ -1,16 +1,16 @@
 { pkgs, ... }:
 pkgs.buildNpmPackage rec {
   pname = "browserless";
-  version = "2.66.0";
+  version = "2.68.0";
 
   src = pkgs.fetchFromGitHub {
     owner = "browserless";
     repo = "browserless";
     tag = "v${version}";
-    hash = "sha256-S0ofZ9ihXjbTnyfZmUgaQFER2zo9H80f2KuLhfPIb4M=";
+    hash = "sha256-whL62IquYc2Epz94s0K87YEYwDeZB/DTC8PpAoMd9ks=";
   };
 
-  npmDepsHash = "sha256-MAkZ/keDP7EFEZ8PhImKyQJiSiLuv75xdmHPwxgJWJI=";
+  npmDepsHash = "sha256-UIeXvhGDdEEIsTUZOWsI0kik2hkBXu971DKg9uCYM7g=";
 
   nativeBuildInputs = [
     pkgs.makeWrapper

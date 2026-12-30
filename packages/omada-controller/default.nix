@@ -1,6 +1,6 @@
 { pkgs, ... }:
 let
-  version = "6.3.0.112";
+  version = "6.4.0.57";
   openssl11 = pkgs.stdenvNoCC.mkDerivation {
     pname = "openssl-runtime";
     version = "1.1.1w-debian11";
@@ -62,7 +62,7 @@ let
     export XDG_CONFIG_HOME="$state_dir/data/chromium"
     cd "$state_dir/lib"
 
-    exec ${pkgs.jdk17_headless}/bin/java \
+    exec ${pkgs.jdk21_headless}/bin/java \
       -server \
       -Xms128m \
       -Xmx1536m \
@@ -81,8 +81,8 @@ pkgs.stdenvNoCC.mkDerivation {
   inherit version;
 
   src = pkgs.fetchurl {
-    url = "https://static.tp-link.com/upload/software/2026/202611/20261125/Omada_Network_Application_v${version}_linux_x64_20261111091118.tar.gz";
-    hash = "sha256-OdaZL4Rq7zrV9oQrocrEXQcvsmErAOHoItoNi+YGpWw=";
+    url = "https://static.tp-link.com/upload/software/2026/202612/20261230/Omada_Network_Application_v${version}_linux_x64_20261228224225.tar.gz";
+    hash = "sha256-XcvTxFyuh05J7s3baJMX2fL6IQOoK0CT/MfQ0so3+GY=";
   };
 
   sourceRoot = "Omada_Network_Application_v${version}_linux_x64";

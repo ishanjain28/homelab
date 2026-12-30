@@ -1,14 +1,14 @@
 { pkgs, ... }:
 let
   pname = "airtrail";
-  version = "3.15.0";
+  version = "3.16.0";
   nodejs = pkgs.nodejs-slim_22;
 
   src = pkgs.fetchFromGitHub {
     owner = "johanohly";
     repo = "AirTrail";
     rev = "v${version}";
-    hash = "sha256-cZJksAlrDs5fQwqRCNQGLWsq4Bsgc0YUjhVvMIfN4qA=";
+    hash = "sha256-XuN+yHNonnPfYXzD2Alrtsg83ijKgWdPV4YOOPMHViM=";
   };
 
   nodeModules =
@@ -43,13 +43,13 @@ let
   buildModules = nodeModules {
     suffix = "build";
     flags = "";
-    hash = "sha256-Z6nr8km3es0EUbY5wuA2MwCdjUH6TMwcQ71JmYJSuQU=";
+    hash = "sha256-OeEqq5Czkj+IJtzeoLyx23KJj+Izv3wEEn8DQvidSz8=";
   };
 
   prodModules = nodeModules {
     suffix = "prod";
     flags = "--production";
-    hash = "sha256-719fEkAOAzJQIQ+jRPf4EzDcblXauo+4IsaopsYDv4c=";
+    hash = "sha256-DIbS0LId4E7k6zvOl3wD6j06NeRardE8JRbdIObnLKM=";
   };
 in
 pkgs.stdenv.mkDerivation {

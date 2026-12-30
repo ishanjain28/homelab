@@ -23,11 +23,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "windmill";
-  version = "1.908.1";
+  version = "1.922.2";
 
   src = fetchurl {
     url = "https://github.com/windmill-labs/windmill/releases/download/v${finalAttrs.version}/windmill-amd64";
-    hash = "sha256-20IST6K58tn3kCue+RgibS1JQ44TjMZ68dUvUx181yY=";
+    hash = "sha256-8DoR5BaJ/LYf9B45YZWgXEnE/OBZck62S1VHCGvFdJU=";
   };
 
   dontUnpack = true;
