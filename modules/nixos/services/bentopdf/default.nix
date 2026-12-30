@@ -44,6 +44,6 @@ in
       TasksMax = 256;
     };
 
-    command = "${pkgs.caddy}/bin/caddy run --config ${caddyfile} --adapter caddyfile";
+    command = "${pkgs.${namespace}.caddy}/bin/caddy run --config ${caddyfile} --adapter caddyfile";
   });
 }

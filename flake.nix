@@ -6,11 +6,6 @@
 
     asterisk-jio.url = "github:yash-garg/asterisk-jio/v0.2.0";
 
-    flake-compat = {
-      url = "github:nix-community/flake-compat";
-      flake = false;
-    };
-
     flake-utils.url = "github:numtide/flake-utils";
 
     home-manager = {
@@ -30,7 +25,7 @@
 
     deploy-rs = {
       url = "github:serokell/deploy-rs";
-      inputs.flake-compat.follows = "flake-compat";
+      inputs.flake-compat.follows = "";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.utils.follows = "flake-utils";
     };
@@ -138,7 +133,7 @@
             (firewallCommand pkgs)
             pkgs.age
             pkgs.atuin
-            pkgs.deploy-rs
+            inputs.deploy-rs.packages.${system}.default
             pkgs.git
             pkgs.home-manager
             pkgs.sops
