@@ -70,6 +70,7 @@
             "mongodb-ce"
             "omada-controller"
             "ookla-speedtest"
+            "postgresql-and-plugins"
             "timescaledb"
             "windmill"
           ];

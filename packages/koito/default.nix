@@ -39,5 +39,10 @@ pkgs.koito.overrideAttrs (
       "-w"
       "-X main.Version=${finalAttrs.version}"
     ];
+
+    # CVE-2026-72591 is in the album image PATCH endpoint, which this read-only fork removes.
+    meta = old.meta // {
+      knownVulnerabilities = [ ];
+    };
   }
 )
