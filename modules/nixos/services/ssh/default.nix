@@ -26,11 +26,14 @@ in
   config = mkIf cfg.enable {
     services.openssh = enabled // {
       inherit (cfg) package;
+      authorizedKeysInHomedir = false;
       settings = {
         X11Forwarding = mkDefault false;
         PermitRootLogin = mkForce (bool-to-yes-no cfg.permitRootLogin);
         PasswordAuthentication = mkDefault cfg.passwordAuth;
         KbdInteractiveAuthentication = mkDefault cfg.passwordAuth;
+        ClientAliveInterval = mkDefault 30;
+        ClientAliveCountMax = mkDefault 3;
       };
       openFirewall = true;
     };

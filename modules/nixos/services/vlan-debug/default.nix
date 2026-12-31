@@ -98,6 +98,7 @@ let
 
         services.openssh = enabled // {
           inherit (ssh) package;
+          authorizedKeysInHomedir = false;
           openFirewall = true;
           generateHostKeys = true;
           settings = {
