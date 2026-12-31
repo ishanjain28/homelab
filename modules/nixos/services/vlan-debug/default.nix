@@ -82,18 +82,6 @@ let
           ];
         };
 
-        security.sudo.extraRules = [
-          {
-            users = [ "ishan" ];
-            commands = [
-              {
-                command = "ALL";
-                options = [ "NOPASSWD" ];
-              }
-            ];
-          }
-        ];
-
         security.wrappers.ping = {
           source = "${pkgs.iputils}/bin/ping";
           owner = "root";

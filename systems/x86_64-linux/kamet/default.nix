@@ -20,6 +20,7 @@ in
     inherit vms;
 
     profiles.server = enabled;
+    security.sudo.u2f = false;
     logging = enabled;
     metrics = enabled;
 

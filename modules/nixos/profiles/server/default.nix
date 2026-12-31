@@ -17,22 +17,11 @@ in
     homelab = {
       profiles.base = enabled;
       secrets = enabled;
+      security.sudo = enabled;
       system.remoteRescue = enabled;
       observability.alerts = enabled;
       services.chrony = enabled;
     };
-
-    security.sudo.extraRules = [
-      {
-        users = [ "ishan" ];
-        commands = [
-          {
-            command = "ALL";
-            options = [ "NOPASSWD" ];
-          }
-        ];
-      }
-    ];
 
     systemd.targets.multi-user = enabled;
 

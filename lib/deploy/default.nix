@@ -10,6 +10,7 @@ in
         builtins.mapAttrs (_: machine: {
           hostname = machine.config.networking.hostName;
           fastConnection = false;
+          sshOpts = [ "-A" ];
           remoteBuild = false;
           autoRollback = true;
           magicRollback = true;
