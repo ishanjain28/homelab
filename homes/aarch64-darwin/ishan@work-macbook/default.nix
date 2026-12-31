@@ -18,7 +18,7 @@ with lib.${namespace};
 
   programs.home-manager = enabled;
 
-  # Decrypted at activation by sops-nix with the age key converted from ~/.ssh/id_ed25519.
+  # Decrypted at activation by sops-nix with the age key in keys.txt.
   sops = {
     age.keyFile = "${config.home.homeDirectory}/Library/Application Support/sops/age/keys.txt";
     secrets.work-gitconfig = {
