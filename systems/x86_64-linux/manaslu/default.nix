@@ -192,20 +192,6 @@ in
     '';
   };
 
-  networking.nftables.tables.wg-rimo = disabled // {
-    family = "inet";
-    content = ''
-      chain forward {
-        type filter hook forward priority filter - 1;
-        iifname "wg-rimo" ip6 daddr . tcp dport { ${mkIpv6Address "victoriametrics" 50} . 8428, ${mkIpv6Address "victorialogs" 50} . 9428 } accept
-        iifname "wg-rimo" drop
-      }
-      chain postrouting {
-        type nat hook postrouting priority srcnat;
-        iifname "wg-rimo" oifname "wg-ipv6" masquerade
-      }
-    '';
-  };
 
   boot.kernel.sysctl = {
     "net.ipv4.ip_forward" = 1;

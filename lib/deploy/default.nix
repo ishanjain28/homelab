@@ -6,8 +6,6 @@ in
   mkDeploy =
     { self, fleetRegistry }:
     let
-      # rimo is retired; its config stays in the repo until it is deleted.
-      hosts = builtins.removeAttrs self.nixosConfigurations [ "rimo" ];
       nodes = builtins.deepSeq fleetRegistry.volumes (
         builtins.mapAttrs (_: machine: {
           hostname = machine.config.networking.hostName;
@@ -20,7 +18,7 @@ in
             sshUser = "ishan";
             path = deploy-rs.lib.${machine.pkgs.stdenv.hostPlatform.system}.activate.nixos machine;
           };
-        }) hosts
+        }) self.nixosConfigurations
       );
     in
     {
