@@ -8,6 +8,7 @@
       internet = false;
       endpoints.postgres.from = [
         "airtrail"
+        "attic"
         "atuin"
         "authelia"
         "bazarr"
@@ -131,6 +132,18 @@
       "karakeep"
       "karakeep-meilisearch"
     ];
+  };
+
+  attic = enabled // {
+    database.instance = "postgresql-home-primary";
+    monitor.name = "Nix Cache";
+    networking = {
+      vlans = [ 50 ];
+      mode = "ipv6";
+      internet = false;
+      endpoints.web.from = [ "caddy" ];
+    };
+    runtimeId = 30403;
   };
 
   bentopdf = enabled // {

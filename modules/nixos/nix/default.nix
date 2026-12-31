@@ -35,7 +35,9 @@ with lib.${namespace};
       keep-going = true;
       keep-outputs = false;
       log-lines = 20;
+      max-free = toString (10 * 1024 * 1024 * 1024);
       max-jobs = "auto";
+      min-free = toString (2 * 1024 * 1024 * 1024);
       substitute = true;
       trusted-users = [
         "root"
