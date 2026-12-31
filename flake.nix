@@ -128,20 +128,19 @@
         let
           pkgs = autoload.pkgsBySystem.${system};
         in
-        pkgs.mkShell {
+        pkgs.mkShellNoCC {
           packages = [
             (configCommand pkgs)
             (firewallCommand pkgs)
             pkgs.age
             pkgs.atuin
-            inputs.deploy-rs.packages.${system}.default
-            pkgs.git
+            pkgs.deploy-rs
+            pkgs.gitMinimal
             pkgs.home-manager
             pkgs.sops
             pkgs.ssh-to-age
             pkgs.neovim
             pkgs.age-plugin-yubikey
-            (treefmtModule pkgs ./treefmt.nix).config.build.wrapper
           ];
           env = editorVariables // {
             SOPS_AGE_KEY_CMD = "age-plugin-yubikey --identity";
