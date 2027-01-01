@@ -24,6 +24,7 @@ in
     inherit volumes;
 
     profiles.server = enabled;
+    security.crowdsec = enabled;
     services = workloads;
     logging = enabled // {
       hostVlan = 50;

@@ -32,6 +32,34 @@ let
         url = "http://victoriametrics.${site}:8428";
       }
       {
+        name = "postgres-garmin_data";
+        uid = "efw0qgm9s7ta8f";
+        type = "grafana-postgresql-datasource";
+        access = "proxy";
+        url = "postgresql-home-primary.home.direct.ishanjain.me:5432";
+        user = "garmin_sync";
+        jsonData = {
+          database = "garmin_data";
+          sslmode = "disable";
+          postgresVersion = 1800;
+        };
+        secureJsonData.password = "$POSTGRES_GARMIN_DATA_PASSWORD";
+      }
+      {
+        name = "postgres-crowdsec";
+        uid = "postgres-crowdsec";
+        type = "grafana-postgresql-datasource";
+        access = "proxy";
+        url = "postgresql-del-mirror.home.direct.ishanjain.me:5432";
+        user = "crowdsec";
+        jsonData = {
+          database = "crowdsec";
+          sslmode = "disable";
+          postgresVersion = 1800;
+        };
+        secureJsonData.password = "$POSTGRES_CROWDSEC_PASSWORD";
+      }
+      {
         name = "ASN names";
         uid = "asn-names";
         type = "yesoreyeram-infinity-datasource";

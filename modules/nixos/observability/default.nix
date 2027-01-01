@@ -318,6 +318,7 @@ in
                   "/sys/fs/cgroup/system.slice/vm-*.service"
                   "/sys/fs/cgroup/system.slice/alloy.service"
                   "/sys/fs/cgroup/system.slice/bird.service"
+                  "/sys/fs/cgroup/system.slice/crowdsec.service"
                   "/sys/fs/cgroup/system.slice/tailscaled.service"
                   "/sys/fs/cgroup/system.slice/telegraf.service"
                 ];
@@ -340,6 +341,14 @@ in
                   "fan_input"
                 ];
                 metricpass = "!(has(fields.temp_input) && fields.temp_input == 0.0)";
+              }
+            ];
+          }
+          // optionalAttrs config.services.crowdsec.enable {
+            prometheus = [
+              {
+                urls = [ "http://localhost:6060/metrics" ];
+                metric_version = 2;
               }
             ];
           }
