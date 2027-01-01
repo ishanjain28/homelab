@@ -114,10 +114,13 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text x="1354.0" y="143.0" class="hs" text-anchor="start">Vultr VPS, x86_64 NixOS</text>
 <rect x="1274.0" y="162.0" width="442.0" height="55.0" rx="7" class="grp"/>
 <text x="1283.0" y="177.0" class="gt" text-anchor="start">EDGE</text>
-<rect x="1282.0" y="184.0" width="210.0" height="22.0" rx="5" class="chip"/>
+<rect x="1282.0" y="184.0" width="138.0" height="22.0" rx="5" class="chip"/>
 <text x="1290.0" y="199.0" class="ct" text-anchor="start">Caddy</text>
-<rect x="1498.0" y="184.0" width="210.0" height="22.0" rx="5" class="chip"/>
-<text x="1506.0" y="199.0" class="ct" text-anchor="start">AdGuard Home</text>
+<rect x="1426.0" y="184.0" width="138.0" height="22.0" rx="5" class="chip"/>
+<text x="1434.0" y="199.0" class="ct" text-anchor="start">AdGuard Home</text>
+<rect x="1570.0" y="184.0" width="138.0" height="22.0" rx="5" class="chip"/>
+<text x="1578.0" y="199.0" class="ct" text-anchor="start">CrowdSec</text>
+<path d="M1690.0,192 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="1694.0" cy="192" rx="4" ry="2" class="pgcyl"/>
 <rect x="1274.0" y="227.0" width="442.0" height="82.0" rx="7" class="grp"/>
 <text x="1283.0" y="242.0" class="gt" text-anchor="start">APPS</text>
 <rect x="1282.0" y="249.0" width="210.0" height="22.0" rx="5" class="chip"/>
@@ -269,7 +272,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect x="1112.0" y="812.0" width="242.0" height="22.0" rx="5" class="chip"/>
 <text x="1120.0" y="827.0" class="ct" text-anchor="start">JetKVM, kanchenjunga console</text>
 <circle cx="1343.0" cy="823.0" r="4" fill="#2563eb" class="v10"/>
-<rect x="330.0" y="900.0" width="900.0" height="340.0" rx="10" class="host"/>
+<rect x="330.0" y="900.0" width="900.0" height="367.0" rx="10" class="host"/>
 <text x="344.0" y="927.0" class="ht" text-anchor="start">annapurna</text>
 <text x="442.0" y="927.0" class="hs" text-anchor="start">x86_64 NixOS, nspawn containers, ZFS, VFIO</text>
 <rect x="342.0" y="946.0" width="285.3" height="136.0" rx="7" class="grp"/>
@@ -337,7 +340,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text x="791.0" y="1010.0" class="ct" text-anchor="start">LLDAP</text>
 <circle cx="903.7" cy="1006.0" r="4" fill="#7c3aed" class="v50"/>
 <path d="M886.6666666666665,1003 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="890.6666666666665" cy="1003" rx="4" ry="2" class="pgcyl"/>
-<rect x="637.3" y="1038.0" width="285.3" height="190.0" rx="7" class="grp"/>
+<rect x="637.3" y="1038.0" width="285.3" height="217.0" rx="7" class="grp"/>
 <text x="646.3" y="1053.0" class="gt" text-anchor="start">MEDIA</text>
 <rect x="645.3" y="1060.0" width="131.7" height="22.0" rx="5" class="chip"/>
 <text x="653.3" y="1075.0" class="ct" text-anchor="start">Jellyfin</text>
@@ -362,14 +365,14 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text x="791.0" y="1129.0" class="ct" text-anchor="start">Radarr 4K</text>
 <circle cx="903.7" cy="1125.0" r="4" fill="#7c3aed" class="v50"/>
 <path d="M886.6666666666665,1122 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="890.6666666666665" cy="1122" rx="4" ry="2" class="pgcyl"/>
+<rect x="645.3" y="1222.0" width="131.7" height="22.0" rx="5" class="chip"/>
+<text x="653.3" y="1237.0" class="ct" text-anchor="start">Lidarr</text>
+<circle cx="766.0" cy="1233.0" r="4" fill="#7c3aed" class="v50"/>
+<path d="M749.0,1230 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="753.0" cy="1230.0" rx="4" ry="2" class="pgcyl"/>
 <rect x="645.3" y="1141.0" width="131.7" height="22.0" rx="5" class="chip"/>
-<text x="653.3" y="1156.0" class="ct" text-anchor="start">Lidarr</text>
+<text x="653.3" y="1156.0" class="ct" text-anchor="start">Bazarr</text>
 <circle cx="766.0" cy="1152.0" r="4" fill="#7c3aed" class="v50"/>
-<path d="M748.9999999999999,1149 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="752.9999999999999" cy="1149" rx="4" ry="2" class="pgcyl"/>
-<rect x="783.0" y="1141.0" width="131.7" height="22.0" rx="5" class="chip"/>
-<text x="791.0" y="1156.0" class="ct" text-anchor="start">Bazarr</text>
-<circle cx="903.7" cy="1152.0" r="4" fill="#7c3aed" class="v50"/>
-<path d="M886.6666666666665,1149 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="890.6666666666665" cy="1149" rx="4" ry="2" class="pgcyl"/>
+<path d="M749.0,1149 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="753.0" cy="1149.0" rx="4" ry="2" class="pgcyl"/>
 <rect x="645.3" y="1168.0" width="131.7" height="22.0" rx="5" class="chip"/>
 <text x="653.3" y="1183.0" class="ct" text-anchor="start">Prowlarr</text>
 <circle cx="766.0" cy="1179.0" r="4" fill="#7c3aed" class="v50"/>
@@ -384,6 +387,10 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text x="791.0" y="1210.0" class="ct" text-anchor="start">Tracearr</text>
 <circle cx="903.7" cy="1206.0" r="4" fill="#7c3aed" class="v50"/>
 <path d="M886.6666666666665,1203 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="890.6666666666665" cy="1203" rx="4" ry="2" class="pgcyl"/>
+<rect x="783.0" y="1141.0" width="131.7" height="22.0" rx="5" class="chip"/>
+<text x="791.0" y="1156.0" class="ct" text-anchor="start">Bazarr 4K</text>
+<circle cx="903.7" cy="1152.0" r="4" fill="#7c3aed" class="v50"/>
+<path d="M886.7,1149 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="890.7" cy="1149.0" rx="4" ry="2" class="pgcyl"/>
 <rect x="932.7" y="946.0" width="285.3" height="82.0" rx="7" class="grp"/>
 <text x="941.7" y="961.0" class="gt" text-anchor="start">DATA</text>
 <rect x="940.7" y="968.0" width="131.7" height="22.0" rx="5" class="chip"/>
@@ -395,6 +402,10 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect x="940.7" y="995.0" width="131.7" height="22.0" rx="5" class="chip"/>
 <text x="948.7" y="1010.0" class="ct" text-anchor="start">restic REST server</text>
 <circle cx="1061.3" cy="1006.0" r="4" fill="#475569" class="v99"/>
+<rect x="1078.3" y="995.0" width="131.7" height="22.0" rx="5" class="chip"/>
+<text x="1086.3" y="1010.0" class="ct" text-anchor="start">Attic Nix cache</text>
+<circle cx="1199.0" cy="1006.0" r="4" fill="#7c3aed" class="v50"/>
+<path d="M1182.0,1003 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="1186.0" cy="1003" rx="4" ry="2" class="pgcyl"/>
 <rect x="932.7" y="1038.0" width="285.3" height="109.0" rx="7" class="grp"/>
 <text x="941.7" y="1053.0" class="gt" text-anchor="start">OBSERVABILITY</text>
 <rect x="940.7" y="1060.0" width="131.7" height="22.0" rx="5" class="chip"/>
@@ -424,7 +435,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <circle cx="1199.0" cy="1125.0" r="4" fill="#475569" class="v99"/>
 <circle cx="1189.0" cy="1125.0" r="4" fill="#7c3aed" class="v50"/>
 <path d="M1070.0,734.0 L1070.0,900.0" class="air"/>
-<rect x="1290.0" y="900.0" width="430.0" height="562.0" rx="10" class="host"/>
+<rect x="1290.0" y="900.0" width="430.0" height="589.0" rx="10" class="host"/>
 <text x="1304.0" y="927.0" class="ht" text-anchor="start">kamet</text>
 <text x="1362.0" y="927.0" class="hs" text-anchor="start">x86_64 NixOS</text>
 <rect x="1302.0" y="946.0" width="406.0" height="82.0" rx="7" class="grp"/>
@@ -449,7 +460,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <circle cx="1659.0" cy="1006.0" r="4" fill="#0d9488" class="v30"/>
 <circle cx="1649.0" cy="1006.0" r="4" fill="#0891b2" class="v20"/>
 <circle cx="1639.0" cy="1006.0" r="4" fill="#2563eb" class="v10"/>
-<rect x="1302.0" y="1038.0" width="406.0" height="190.0" rx="7" class="grp"/>
+<rect x="1302.0" y="1038.0" width="406.0" height="217.0" rx="7" class="grp"/>
 <text x="1311.0" y="1053.0" class="gt" text-anchor="start">APPS</text>
 <rect x="1310.0" y="1060.0" width="192.0" height="22.0" rx="5" class="chip"/>
 <text x="1318.0" y="1075.0" class="ct" text-anchor="start">Actual Budget</text>
@@ -490,31 +501,35 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect x="1508.0" y="1195.0" width="192.0" height="22.0" rx="5" class="chip"/>
 <text x="1516.0" y="1210.0" class="ct" text-anchor="start">Win11 VNC console</text>
 <circle cx="1689.0" cy="1206.0" r="4" fill="#7c3aed" class="v50"/>
-<rect x="1302.0" y="1238.0" width="406.0" height="82.0" rx="7" class="grp"/>
-<text x="1311.0" y="1253.0" class="gt" text-anchor="start">JOBS &amp; CI</text>
-<rect x="1310.0" y="1260.0" width="192.0" height="22.0" rx="5" class="chip"/>
-<text x="1318.0" y="1275.0" class="ct" text-anchor="start">Gitea runner</text>
-<circle cx="1491.0" cy="1271.0" r="4" fill="#7c3aed" class="v50"/>
-<rect x="1508.0" y="1260.0" width="192.0" height="22.0" rx="5" class="chip"/>
-<text x="1516.0" y="1275.0" class="ct" text-anchor="start">Garmin sync</text>
-<circle cx="1689.0" cy="1271.0" r="4" fill="#7c3aed" class="v50"/>
-<path d="M1672.0,1268 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="1676.0" cy="1268" rx="4" ry="2" class="pgcyl"/>
+<rect x="1310.0" y="1222.0" width="192.0" height="22.0" rx="5" class="chip"/>
+<text x="1318.0" y="1237.0" class="ct" text-anchor="start">Koito</text>
+<circle cx="1491.0" cy="1233.0" r="4" fill="#7c3aed" class="v50"/>
+<path d="M1474.0,1230 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="1478.0" cy="1230" rx="4" ry="2" class="pgcyl"/>
+<rect x="1302.0" y="1265.0" width="406.0" height="82.0" rx="7" class="grp"/>
+<text x="1311.0" y="1280.0" class="gt" text-anchor="start">JOBS &amp; CI</text>
 <rect x="1310.0" y="1287.0" width="192.0" height="22.0" rx="5" class="chip"/>
-<text x="1318.0" y="1302.0" class="ct" text-anchor="start">PVR movies monitor</text>
+<text x="1318.0" y="1302.0" class="ct" text-anchor="start">Gitea runner</text>
 <circle cx="1491.0" cy="1298.0" r="4" fill="#7c3aed" class="v50"/>
-<rect x="1302.0" y="1330.0" width="406.0" height="55.0" rx="7" class="grp"/>
-<text x="1311.0" y="1345.0" class="gt" text-anchor="start">PROBES</text>
-<rect x="1310.0" y="1352.0" width="192.0" height="22.0" rx="5" class="chip"/>
-<text x="1318.0" y="1367.0" class="ct" text-anchor="start">RIPE Atlas primary</text>
-<circle cx="1491.0" cy="1363.0" r="4" fill="#eab308" class="v150"/>
-<rect x="1508.0" y="1352.0" width="192.0" height="22.0" rx="5" class="chip"/>
-<text x="1516.0" y="1367.0" class="ct" text-anchor="start">RIPE Atlas LTE</text>
-<circle cx="1689.0" cy="1363.0" r="4" fill="#dc2626" class="v160"/>
-<rect x="1302.0" y="1395.0" width="406.0" height="55.0" rx="7" class="grp"/>
-<text x="1311.0" y="1410.0" class="gt" text-anchor="start">VM</text>
-<rect x="1310.0" y="1417.0" width="192.0" height="22.0" rx="5" class="chip"/>
-<text x="1318.0" y="1432.0" class="ct" text-anchor="start">Windows 11</text>
-<circle cx="1491.0" cy="1428.0" r="4" fill="#2563eb" class="v10"/>
+<rect x="1508.0" y="1287.0" width="192.0" height="22.0" rx="5" class="chip"/>
+<text x="1516.0" y="1302.0" class="ct" text-anchor="start">Garmin sync</text>
+<circle cx="1689.0" cy="1298.0" r="4" fill="#7c3aed" class="v50"/>
+<path d="M1672.0,1295.0 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="1676.0" cy="1295.0" rx="4" ry="2" class="pgcyl"/>
+<rect x="1310.0" y="1314.0" width="192.0" height="22.0" rx="5" class="chip"/>
+<text x="1318.0" y="1329.0" class="ct" text-anchor="start">PVR movies monitor</text>
+<circle cx="1491.0" cy="1325.0" r="4" fill="#7c3aed" class="v50"/>
+<rect x="1302.0" y="1357.0" width="406.0" height="55.0" rx="7" class="grp"/>
+<text x="1311.0" y="1372.0" class="gt" text-anchor="start">PROBES</text>
+<rect x="1310.0" y="1379.0" width="192.0" height="22.0" rx="5" class="chip"/>
+<text x="1318.0" y="1394.0" class="ct" text-anchor="start">RIPE Atlas primary</text>
+<circle cx="1491.0" cy="1390.0" r="4" fill="#eab308" class="v150"/>
+<rect x="1508.0" y="1379.0" width="192.0" height="22.0" rx="5" class="chip"/>
+<text x="1516.0" y="1394.0" class="ct" text-anchor="start">RIPE Atlas LTE</text>
+<circle cx="1689.0" cy="1390.0" r="4" fill="#dc2626" class="v160"/>
+<rect x="1302.0" y="1422.0" width="406.0" height="55.0" rx="7" class="grp"/>
+<text x="1311.0" y="1437.0" class="gt" text-anchor="start">VM</text>
+<rect x="1310.0" y="1444.0" width="192.0" height="22.0" rx="5" class="chip"/>
+<text x="1318.0" y="1459.0" class="ct" text-anchor="start">Windows 11</text>
+<circle cx="1491.0" cy="1455.0" r="4" fill="#2563eb" class="v10"/>
 <path d="M1510.0,734.0 L1510.0,900.0" class="phy"/>
 <circle cx="1520.0" cy="870.0" r="4" fill="#2563eb" class="v10"/>
 <circle cx="1530.0" cy="870.0" r="4" fill="#0891b2" class="v20"/>
@@ -525,20 +540,20 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <circle cx="1580.0" cy="870.0" r="4" fill="#475569" class="v99"/>
 <circle cx="1590.0" cy="870.0" r="4" fill="#eab308" class="v150"/>
 <circle cx="1600.0" cy="870.0" r="4" fill="#dc2626" class="v160"/>
-<rect x="1290.0" y="1486.0" width="430.0" height="113.0" rx="10" class="host"/>
-<text x="1304.0" y="1513.0" class="ht" text-anchor="start">kanchenjunga</text>
-<text x="1432.0" y="1513.0" class="hs" text-anchor="start">x86_64 NixOS, VFIO</text>
-<rect x="1302.0" y="1532.0" width="406.0" height="55.0" rx="7" class="grp"/>
-<text x="1311.0" y="1547.0" class="gt" text-anchor="start">VMS</text>
-<rect x="1310.0" y="1554.0" width="192.0" height="22.0" rx="5" class="chip"/>
-<text x="1318.0" y="1569.0" class="ct" text-anchor="start">Work (Linux)</text>
-<circle cx="1491.0" cy="1565.0" r="4" fill="#2563eb" class="v10"/>
-<rect x="1508.0" y="1554.0" width="192.0" height="22.0" rx="5" class="chip"/>
-<text x="1516.0" y="1569.0" class="ct" text-anchor="start">Windows 10, RTX 3080</text>
-<circle cx="1689.0" cy="1565.0" r="4" fill="#2563eb" class="v10"/>
-<path d="M1640.0,708.0 L1732.0,708.0 L1732.0,1516.0 L1720.0,1516.0" class="phy"/>
-<circle cx="1712.0" cy="1474.0" r="4" fill="#2563eb" class="v10"/>
-<circle cx="1722.0" cy="1474.0" r="4" fill="#475569" class="v99"/>
+<rect x="1290.0" y="1513.0" width="430.0" height="113.0" rx="10" class="host"/>
+<text x="1304.0" y="1540.0" class="ht" text-anchor="start">kanchenjunga</text>
+<text x="1432.0" y="1540.0" class="hs" text-anchor="start">x86_64 NixOS, VFIO</text>
+<rect x="1302.0" y="1559.0" width="406.0" height="55.0" rx="7" class="grp"/>
+<text x="1311.0" y="1574.0" class="gt" text-anchor="start">VMS</text>
+<rect x="1310.0" y="1581.0" width="192.0" height="22.0" rx="5" class="chip"/>
+<text x="1318.0" y="1596.0" class="ct" text-anchor="start">Work (Linux)</text>
+<circle cx="1491.0" cy="1592.0" r="4" fill="#2563eb" class="v10"/>
+<rect x="1508.0" y="1581.0" width="192.0" height="22.0" rx="5" class="chip"/>
+<text x="1516.0" y="1596.0" class="ct" text-anchor="start">Windows 10, RTX 3080</text>
+<circle cx="1689.0" cy="1592.0" r="4" fill="#2563eb" class="v10"/>
+<path d="M1640.0,708.0 L1732.0,708.0 L1732.0,1543.0 L1720.0,1543.0" class="phy"/>
+<circle cx="1712.0" cy="1501.0" r="4" fill="#2563eb" class="v10"/>
+<circle cx="1722.0" cy="1501.0" r="4" fill="#475569" class="v99"/>
 <path d="M725.3,598.0 L725.3,968.0" class="ing" marker-end="url(#a-ing)"/>
 <text x="733.3" y="640.0" class="eling" text-anchor="start">HTTPS in</text>
 <path d="M915.0,598.0 L915.0,900.0" class="tel" marker-end="url(#a-tel)"/>
@@ -560,53 +575,53 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <path d="M1290.0,987.0 L1220.0,987.0" class="db" marker-end="url(#a-db)"/>
 <text x="1286.0" y="981.0" class="eldb" text-anchor="end">Postgres</text>
 <path d="M1290.0,1092.5 L1220.0,1092.5" class="tel" marker-end="url(#a-tel)"/>
-<path d="M1290.0,1556.0 L1240.0,1556.0 L1240.0,1092.5" class="tel"/>
+<path d="M1290.0,1583.0 L1240.0,1583.0 L1240.0,1092.5" class="tel"/>
 <text x="1286.0" y="1086.5" class="eltel" text-anchor="end">metrics</text>
 <text x="1286.0" y="1108.5" class="eltel" text-anchor="end">and logs</text>
 <text x="940.7" y="1214.0" class="eling" text-anchor="start">Caddy also serves kamet's apps</text>
 <path d="M1202.0,1210.0 L1288.0,1210.0" class="ing" marker-end="url(#a-ing)"/>
-<rect x="330.0" y="1266.0" width="900.0" height="262.0" rx="10" class="grp"/>
-<text x="346.0" y="1290.0" class="lh" text-anchor="start">LINES</text>
-<path d="M350.0,1312.0 L396.0,1312.0" class="phy"/>
-<text x="408.0" y="1316.0" class="lt" text-anchor="start">physical link</text>
-<path d="M350.0,1338.0 L396.0,1338.0" class="air"/>
-<text x="408.0" y="1342.0" class="lt" text-anchor="start">radio link, console cable</text>
-<path d="M350.0,1364.0 L396.0,1364.0" class="wg" marker-end="url(#a-wg)"/>
-<text x="408.0" y="1368.0" class="lt" text-anchor="start">WireGuard tunnel</text>
-<path d="M350.0,1390.0 L396.0,1390.0" class="ing" marker-end="url(#a-ing)"/>
-<text x="408.0" y="1394.0" class="lt" text-anchor="start">web ingress through Caddy</text>
-<path d="M350.0,1416.0 L396.0,1416.0" class="sso" marker-end="url(#a-sso)"/>
-<text x="408.0" y="1420.0" class="lt" text-anchor="start">single sign-on</text>
-<path d="M350.0,1442.0 L396.0,1442.0" class="db" marker-end="url(#a-db)"/>
-<text x="408.0" y="1446.0" class="lt" text-anchor="start">PostgreSQL clients</text>
-<path d="M350.0,1468.0 L396.0,1468.0" class="tel" marker-end="url(#a-tel)"/>
-<text x="408.0" y="1472.0" class="lt" text-anchor="start">metrics and logs</text>
-<path d="M368,1488 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="372" cy="1488" rx="4" ry="2" class="pgcyl"/>
-<text x="408.0" y="1496.0" class="lt" text-anchor="start">uses PostgreSQL</text>
-<text x="630.0" y="1290.0" class="lh" text-anchor="start">VLANS</text>
-<circle cx="639.0" cy="1312.0" r="5" fill="#2563eb" class="v10"/>
-<text x="652.0" y="1316.0" class="lt" text-anchor="start">10  my devices</text>
-<circle cx="639.0" cy="1338.0" r="5" fill="#0891b2" class="v20"/>
-<text x="652.0" y="1342.0" class="lt" text-anchor="start">20  family</text>
-<circle cx="639.0" cy="1364.0" r="5" fill="#0d9488" class="v30"/>
-<text x="652.0" y="1368.0" class="lt" text-anchor="start">30  family</text>
-<circle cx="639.0" cy="1390.0" r="5" fill="#65a30d" class="v40"/>
-<text x="652.0" y="1394.0" class="lt" text-anchor="start">40  family</text>
-<circle cx="639.0" cy="1416.0" r="5" fill="#7c3aed" class="v50"/>
-<text x="652.0" y="1420.0" class="lt" text-anchor="start">50  lab, services</text>
-<circle cx="639.0" cy="1442.0" r="5" fill="#a8a29e" class="v60"/>
-<text x="652.0" y="1446.0" class="lt" text-anchor="start">60  guest</text>
-<circle cx="939.0" cy="1312.0" r="5" fill="#db2777" class="v70"/>
-<text x="952.0" y="1316.0" class="lt" text-anchor="start">70  devices, no internet</text>
-<circle cx="939.0" cy="1338.0" r="5" fill="#475569" class="v99"/>
-<text x="952.0" y="1342.0" class="lt" text-anchor="start">99  management</text>
-<circle cx="939.0" cy="1364.0" r="5" fill="#b45309" class="v140"/>
-<text x="952.0" y="1368.0" class="lt" text-anchor="start">140  Jio-only uplink</text>
-<circle cx="939.0" cy="1390.0" r="5" fill="#eab308" class="v150"/>
-<text x="952.0" y="1394.0" class="lt" text-anchor="start">150  WAN2-only (not enforced)</text>
-<circle cx="939.0" cy="1416.0" r="5" fill="#dc2626" class="v160"/>
-<text x="952.0" y="1420.0" class="lt" text-anchor="start">160  LTE/5G-only uplink</text>
-<text x="934.0" y="1446.0" class="bs" text-anchor="start">dots on a host's line: its trunk</text>
+<rect x="330.0" y="1293.0" width="900.0" height="262.0" rx="10" class="grp"/>
+<text x="346.0" y="1317.0" class="lh" text-anchor="start">LINES</text>
+<path d="M350.0,1339.0 L396.0,1339.0" class="phy"/>
+<text x="408.0" y="1343.0" class="lt" text-anchor="start">physical link</text>
+<path d="M350.0,1365.0 L396.0,1365.0" class="air"/>
+<text x="408.0" y="1369.0" class="lt" text-anchor="start">radio link, console cable</text>
+<path d="M350.0,1391.0 L396.0,1391.0" class="wg" marker-end="url(#a-wg)"/>
+<text x="408.0" y="1395.0" class="lt" text-anchor="start">WireGuard tunnel</text>
+<path d="M350.0,1417.0 L396.0,1417.0" class="ing" marker-end="url(#a-ing)"/>
+<text x="408.0" y="1421.0" class="lt" text-anchor="start">web ingress through Caddy</text>
+<path d="M350.0,1443.0 L396.0,1443.0" class="sso" marker-end="url(#a-sso)"/>
+<text x="408.0" y="1447.0" class="lt" text-anchor="start">single sign-on</text>
+<path d="M350.0,1469.0 L396.0,1469.0" class="db" marker-end="url(#a-db)"/>
+<text x="408.0" y="1473.0" class="lt" text-anchor="start">PostgreSQL clients</text>
+<path d="M350.0,1495.0 L396.0,1495.0" class="tel" marker-end="url(#a-tel)"/>
+<text x="408.0" y="1499.0" class="lt" text-anchor="start">metrics and logs</text>
+<path d="M368,1515.0 v6 a4,2 0 0 0 8,0 v-6" class="pgcyl"/><ellipse cx="372" cy="1515.0" rx="4" ry="2" class="pgcyl"/>
+<text x="408.0" y="1523.0" class="lt" text-anchor="start">uses PostgreSQL</text>
+<text x="630.0" y="1317.0" class="lh" text-anchor="start">VLANS</text>
+<circle cx="639.0" cy="1339.0" r="5" fill="#2563eb" class="v10"/>
+<text x="652.0" y="1343.0" class="lt" text-anchor="start">10  my devices</text>
+<circle cx="639.0" cy="1365.0" r="5" fill="#0891b2" class="v20"/>
+<text x="652.0" y="1369.0" class="lt" text-anchor="start">20  family</text>
+<circle cx="639.0" cy="1391.0" r="5" fill="#0d9488" class="v30"/>
+<text x="652.0" y="1395.0" class="lt" text-anchor="start">30  family</text>
+<circle cx="639.0" cy="1417.0" r="5" fill="#65a30d" class="v40"/>
+<text x="652.0" y="1421.0" class="lt" text-anchor="start">40  family</text>
+<circle cx="639.0" cy="1443.0" r="5" fill="#7c3aed" class="v50"/>
+<text x="652.0" y="1447.0" class="lt" text-anchor="start">50  lab, services</text>
+<circle cx="639.0" cy="1469.0" r="5" fill="#a8a29e" class="v60"/>
+<text x="652.0" y="1473.0" class="lt" text-anchor="start">60  guest</text>
+<circle cx="939.0" cy="1339.0" r="5" fill="#db2777" class="v70"/>
+<text x="952.0" y="1343.0" class="lt" text-anchor="start">70  devices, no internet</text>
+<circle cx="939.0" cy="1365.0" r="5" fill="#475569" class="v99"/>
+<text x="952.0" y="1369.0" class="lt" text-anchor="start">99  management</text>
+<circle cx="939.0" cy="1391.0" r="5" fill="#b45309" class="v140"/>
+<text x="952.0" y="1395.0" class="lt" text-anchor="start">140  Jio-only uplink</text>
+<circle cx="939.0" cy="1417.0" r="5" fill="#eab308" class="v150"/>
+<text x="952.0" y="1421.0" class="lt" text-anchor="start">150  WAN2-only (not enforced)</text>
+<circle cx="939.0" cy="1443.0" r="5" fill="#dc2626" class="v160"/>
+<text x="952.0" y="1447.0" class="lt" text-anchor="start">160  LTE/5G-only uplink</text>
+<text x="934.0" y="1473.0" class="bs" text-anchor="start">dots on a host's line: its trunk</text>
 <rect x="40.0" y="1384.0" width="260.0" height="152.0" rx="10" class="grp"/>
 <text x="54.0" y="1408.0" class="lh" text-anchor="start">ON EVERY HOST</text>
 <text x="56.0" y="1434.0" class="lt" text-anchor="start">Telegraf and Alloy agents</text>
